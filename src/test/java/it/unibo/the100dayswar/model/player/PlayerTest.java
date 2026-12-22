@@ -194,6 +194,11 @@ class PlayerTest {
                 "Players with the same name and spawn point should be equal");
         assertEquals(player.hashCode(), anotherPlayer.hashCode(),
                 "Equal players should have the same hash code");
+
+        final int earnedAmount = 100;
+        anotherPlayer.earnResources(earnedAmount);
+        assertEquals(player.hashCode(), anotherPlayer.hashCode(),
+                "The hash code should not depend on the resources of the player");
     }
 
     @Test

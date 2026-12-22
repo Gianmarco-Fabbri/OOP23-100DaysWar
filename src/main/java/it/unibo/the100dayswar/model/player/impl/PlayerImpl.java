@@ -211,6 +211,6 @@ public abstract class PlayerImpl implements Player {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(username, bankAccount, units, spawnPoint);
+        return Objects.hash(username, spawnPoint);
     }
 }

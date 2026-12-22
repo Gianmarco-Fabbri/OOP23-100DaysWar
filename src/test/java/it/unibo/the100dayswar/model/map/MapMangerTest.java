@@ -111,6 +111,40 @@ class MapMangerTest {
     }
 
     @Test
+    void testCellOccupiedTwiceIsOwnedOnce() {
+        final HumanPlayer player1 = new HumanPlayerImpl(PLAYER_NAME, spawnCell);
+        final Soldier soldier1 = new SoldierImpl(player1);
+        final Soldier soldier2 = new SoldierImpl(player1);
+
+        mapManager.update(new Pair<>(soldier1, spawnCell));
+        mapManager.update(new Pair<>(soldier1, targetCell));
+        mapManager.update(new Pair<>(soldier2, spawnCell));
+
+        assertEquals(2, mapManager.getPlayersCells().get(player1).size(),
+                "The spawn cell should be counted only once.");
+    }
+
+    @Test
+    void testConqueredCellIsLostByThePreviousOwner() {
+        final HumanPlayer player1 = new HumanPlayerImpl(PLAYER_NAME, spawnCell);
+        final HumanPlayer player2 = new HumanPlayerImpl("Player2", playerSpawnCell);
+        final Soldier soldier1 = new SoldierImpl(player1);
+        final Soldier soldier2 = new SoldierImpl(player2);
+
+        mapManager.update(new Pair<>(soldier1, spawnCell));
+        mapManager.update(new Pair<>(soldier1, targetCell));
+        mapManager.update(new Pair<>(soldier1, spawnCell));
+        mapManager.update(new Pair<>(soldier2, playerSpawnCell));
+        soldier2.move(spawnCell);
+        mapManager.update(new Pair<>(soldier2, targetCell));
+
+        assertEquals(2, mapManager.getPlayersCells().get(player2).size(),
+                "The player who conquered the cell should own it and the spawn cell.");
+        assertEquals(1, mapManager.getPlayersCells().get(player1).size(),
+                "The previous owner should own only the spawn cell.");
+    }
+
+    @Test
     void testObstaclePlacement() {
         final long obstacleCount = mapManager.getMapAsAStream()
                 .filter(cell -> !cell.isBuildable())
