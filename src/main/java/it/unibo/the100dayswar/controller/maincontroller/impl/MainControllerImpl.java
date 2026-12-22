@@ -124,21 +124,7 @@ public class MainControllerImpl implements MainController {
      */
     @Override
     public void startNewGame(final String username) {
-        this.model = new ModelImpl(username);
-        this.model.setUpdateCallback(() -> {
-            SwingUtilities.invokeLater(() -> {
-                this.model.getGameStatistics().updateAllStatistics();
-                this.eventBus.publish(new GameUpdateEvent());
-            });
-        });
-        this.model.setTowerShotCallback(data -> {
-            SwingUtilities.invokeLater(() -> {
-                this.eventBus.publish(new BattleResultEvent(
-                    BattleResultEvent.BattleType.TOWER_VS_SOLDIER,
-                    0, 0, true, data.getFirst(), data.getSecond()
-                ));
-            });
-        });
+        setGameInstance(new ModelImpl(username));
     }
 
     /**
@@ -156,25 +142,38 @@ public class MainControllerImpl implements MainController {
     public CompletableFuture<Boolean> loadOldGame(final String path) {
         return CompletableFuture.supplyAsync(() -> {
             try {
-                this.model = new ModelImpl(Optional.ofNullable(path));
-                this.model.setUpdateCallback(() -> {
-                    SwingUtilities.invokeLater(() -> {
-                        this.model.getGameStatistics().updateAllStatistics();
-                        this.eventBus.publish(new GameUpdateEvent());
-                    });
-                });
-                this.model.setTowerShotCallback(data -> {
-                    SwingUtilities.invokeLater(() -> {
-                        this.eventBus.publish(new BattleResultEvent(
-                            BattleResultEvent.BattleType.TOWER_VS_SOLDIER,
-                            0, 0, true, data.getFirst(), data.getSecond()
-                        ));
-                    });
-                });
+                setGameInstance(new ModelImpl(Optional.ofNullable(path)));
                 return true;
             } catch (IllegalStateException e) {
                 return false;
             }
+        });
+    }
+
+    /**
+     * Sets the game to control, stopping the previous one, and links it to the views.
+     *
+     * @param game the game to control
+     */
+    private void setGameInstance(final Model game) {
+        if (this.model != null) {
+            this.model.stopTimer();
+        }
+        this.model = game;
+        this.model.setUpdateCallback(() -> {
+            SwingUtilities.invokeLater(() -> {
+                this.model.getGameStatistics().updateAllStatistics();
+                this.eventBus.publish(new GameUpdateEvent());
+                this.gameController.checkGameOver();
+            });
+        });
+        this.model.setTowerShotCallback(data -> {
+            SwingUtilities.invokeLater(() -> {
+                this.eventBus.publish(new BattleResultEvent(
+                    BattleResultEvent.BattleType.TOWER_VS_SOLDIER,
+                    0, 0, true, data.getFirst(), data.getSecond()
+                ));
+            });
         });
     }
 }

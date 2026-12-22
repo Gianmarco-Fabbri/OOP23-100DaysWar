@@ -2,6 +2,7 @@ package it.unibo.the100dayswar.controller.gamecontroller.impl;
 
 import it.unibo.the100dayswar.controller.events.BattleResultEvent;
 import it.unibo.the100dayswar.controller.gamecontroller.api.GameController;
+import it.unibo.the100dayswar.model.Model;
 import it.unibo.the100dayswar.model.fight.impl.BattleSoldierSoldierImpl;
 import it.unibo.the100dayswar.model.player.api.Player;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
@@ -16,6 +17,7 @@ import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
  */
 public class GameControllerImpl implements GameController {
     private final MainController mainController;
+    private Model endedGame; // The last game whose end has been displayed
 
     /**
      * Constructor for GameControllerImpl.
@@ -73,8 +75,11 @@ public class GameControllerImpl implements GameController {
      */
     @Override
     public void checkGameOver() {
-        if (mainController.getGameInstance().isOver()) {
-            displayGameOver(mainController.getGameInstance().getWinner());
+        final Model game = mainController.getGameInstance();
+        if (game.isOver() && !game.equals(this.endedGame)) {
+            this.endedGame = game;
+            game.stopTimer();
+            displayGameOver(game.getWinner());
         }
     }
 
