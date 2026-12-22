@@ -62,6 +62,9 @@ public interface Model {
      * Upgrade the unit.
      * 
      * @param unit the unit to upgrade
+     *
+     * @throws IllegalStateException if the unit is already at the maximum level or
+     *                               if the player does not have enough resources
      */
     void upgradeUnit(Unit unit);
 

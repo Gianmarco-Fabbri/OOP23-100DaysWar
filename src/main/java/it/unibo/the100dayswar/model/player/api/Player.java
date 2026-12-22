@@ -56,7 +56,7 @@ public interface Player extends Observer<ResourceGenerator>, Serializable {
      *
      * @param unit the unit to upgrade
      * @throws IllegalStateException if the player does not have enough resources to
-     *                               upgrade
+     *                               upgrade or if the unit is already at the maximum level
      */
     void upgradeUnit(Buyable unit);
 

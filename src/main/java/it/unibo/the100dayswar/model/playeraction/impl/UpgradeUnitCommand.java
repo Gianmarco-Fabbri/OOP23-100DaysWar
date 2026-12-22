@@ -18,6 +18,10 @@ public class UpgradeUnitCommand implements UpgradeCommand {
         if (!player.getUnits().contains(unit)) {
             throw new IllegalArgumentException("The unit is not owned by the player.");
         }
+        // The level is checked before the payment, so that the player does not pay for nothing
+        if (!unit.canUpgrade()) {
+            throw new IllegalStateException("The unit is already at the maximum level.");
+        }
         player.spendResources(unit.getUpgradeCost());
         unit.upgrade();
     }

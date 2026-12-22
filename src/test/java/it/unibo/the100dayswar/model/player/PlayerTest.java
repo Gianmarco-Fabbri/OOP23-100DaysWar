@@ -177,6 +177,25 @@ class PlayerTest {
     }
 
     @Test
+    void testUpgradeUnitAtMaximumLevel() {
+        final Unit soldier = new SoldierImpl(player);
+        player.addUnit(soldier);
+        while (soldier.canUpgrade()) {
+            soldier.upgrade();
+        }
+        final int maximumLevel = soldier.getLevel();
+        player.earnResources(soldier.getUpgradeCost());
+        final int balance = player.getBankAccount().getBalance();
+        assertThrows(IllegalStateException.class,
+                () -> player.upgradeUnit(soldier),
+                "Upgrading a unit at the maximum level should throw an exception");
+        assertEquals(maximumLevel, soldier.getLevel(),
+                "The unit's level should not exceed the maximum one");
+        assertEquals(balance, player.getBankAccount().getBalance(),
+                "The balance should not change if the upgrade fails");
+    }
+
+    @Test
     void testUpgradeUnit() {
         final Buyable soldier = new SoldierImpl(player);
         player.addUnit((Unit) soldier);

@@ -93,7 +93,7 @@ public class ShopControllerImpl implements ShopController {
             final Cell newCell = mainController.getMapController().getMap().getCell(selectedCell.getSecond().getPosition());
             mainController.getMapController().setSelectedCell(newCell);
             mainController.getGameController().skip();
-        } catch (IllegalStateException e) {
+        } catch (IllegalStateException | IllegalArgumentException e) {
             LOGGER.log(Level.INFO, "Unable to upgrade unit: " + e.getMessage());
         }
     }
