@@ -21,11 +21,15 @@ public interface Model {
      * 
      * @param type the type of the tower
      * @param position the position of the tower
+     *
+     * @throws IllegalStateException if the cell is not free or if the player does not have enough resources
      */
     void buyTower(TowerType type, Cell position);
 
     /**
      * Buy a soldier.
+     *
+     * @throws IllegalStateException if the spawn is not free or if the player does not have enough resources
      */
     void buySoldier();
 

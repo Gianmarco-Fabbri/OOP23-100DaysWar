@@ -29,11 +29,15 @@ public class ShopControllerImpl implements ShopController {
      */
     @Override
     public void buySoldier() {
-        mainController.getGameInstance().buySoldier();
-        final Cell spawn = mainController.getGameInstance().getHumanPlayer().getSpawnPoint();
-        final Cell newCell = mainController.getMapController().getMap().getCell(spawn.getPosition());
-        mainController.getMapController().setSelectedCell(newCell);
-        mainController.getGameController().skip();
+        try {
+            mainController.getGameInstance().buySoldier();
+            final Cell spawn = mainController.getGameInstance().getHumanPlayer().getSpawnPoint();
+            final Cell newCell = mainController.getMapController().getMap().getCell(spawn.getPosition());
+            mainController.getMapController().setSelectedCell(newCell);
+            mainController.getGameController().skip();
+        } catch (IllegalStateException e) {
+            LOGGER.log(Level.INFO, "Unable to buy soldier: " + e.getMessage());
+        }
     }
 
     /** 
@@ -41,11 +45,7 @@ public class ShopControllerImpl implements ShopController {
      */
     @Override
     public void buyBasicTower() {
-        final Pair<Unit, Cell> selectedCell = mainController.getMapController().getSelectedCell();
-        mainController.getGameInstance().buyTower(TowerType.BASIC, selectedCell.getSecond());
-        final Cell newCell = mainController.getMapController().getMap().getCell(selectedCell.getSecond().getPosition());
-        mainController.getMapController().setSelectedCell(newCell);
-        mainController.getGameController().skip();
+        buyTower(TowerType.BASIC);
     }
 
     /** 
@@ -53,11 +53,28 @@ public class ShopControllerImpl implements ShopController {
      */
     @Override
     public void buyAdvancedTower() {
+        buyTower(TowerType.ADVANCED);
+    }
+
+    /**
+     * Buys a tower of the given type on the selected cell.
+     *
+     * @param type the type of the tower
+     */
+    private void buyTower(final TowerType type) {
         final Pair<Unit, Cell> selectedCell = mainController.getMapController().getSelectedCell();
-        mainController.getGameInstance().buyTower(TowerType.ADVANCED, selectedCell.getSecond());
-        final Cell newCell = mainController.getMapController().getMap().getCell(selectedCell.getSecond().getPosition());
-        mainController.getMapController().setSelectedCell(newCell);
-        mainController.getGameController().skip();
+        if (selectedCell.getSecond() == null) {
+            LOGGER.log(Level.INFO, "Position is not valid");
+            return;
+        }
+        try {
+            mainController.getGameInstance().buyTower(type, selectedCell.getSecond());
+            final Cell newCell = mainController.getMapController().getMap().getCell(selectedCell.getSecond().getPosition());
+            mainController.getMapController().setSelectedCell(newCell);
+            mainController.getGameController().skip();
+        } catch (IllegalStateException e) {
+            LOGGER.log(Level.INFO, "Unable to buy tower: " + e.getMessage());
+        }
     }
 
     /** 

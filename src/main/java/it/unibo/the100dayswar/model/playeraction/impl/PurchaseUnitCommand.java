@@ -15,9 +15,10 @@ public class PurchaseUnitCommand implements PurchaseCommand {
      */
     @Override
     public void execute(final Player player, final Unit unit) {
+        // The payment comes first, so that the player does not get the unit if it fails
+        player.spendResources(unit.getBuyCost());
         player.addUnit(unit);
         if (player.getUnits().contains(unit)) {
-            player.spendResources(unit.getBuyCost());
             unit.notifyObservers(unit.getPosition());
         } else {
             throw new IllegalStateException("The unit is not be added correctly to the player.");

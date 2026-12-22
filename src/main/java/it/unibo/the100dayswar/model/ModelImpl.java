@@ -9,6 +9,7 @@ import java.util.logging.Logger;
 import java.util.stream.Stream;
 
 import it.unibo.the100dayswar.commons.patterns.Observer;
+import it.unibo.the100dayswar.commons.utilities.api.Position;
 import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.model.bot.api.BotPlayer;
 import it.unibo.the100dayswar.model.bot.impl.ActionType;
@@ -31,7 +32,6 @@ import it.unibo.the100dayswar.model.savedata.impl.GameSaverImpl;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.statistic.api.GameStatistics;
 import it.unibo.the100dayswar.model.statistic.impl.GameStatisticsImpl;
-import it.unibo.the100dayswar.model.tower.api.Tower;
 import it.unibo.the100dayswar.model.tower.api.TowerType;
 import it.unibo.the100dayswar.model.unit.api.Unit;
 import it.unibo.the100dayswar.model.unit.api.UnitFactory;
@@ -101,10 +101,7 @@ public class ModelImpl implements Model {
      */
     @Override
     public void buyTower(final TowerType type, final Cell position) {
-        final Tower tower = factory.createTower(players.get(HUMAN_PLAYER), type, position);
-        getHumanPlayer().buyUnit(tower);
-        updateMap(tower, List.of(mapManager));
-        tower.attach(mapManager);
+        buyUnit(factory.createTower(players.get(HUMAN_PLAYER), type, position));
     }
 
     /** 
@@ -112,10 +109,23 @@ public class ModelImpl implements Model {
      */
     @Override
     public void buySoldier() {
-        final Soldier soldier = factory.createSoldier(getHumanPlayer());
-        getHumanPlayer().buyUnit(soldier);
-        updateMap(soldier, List.of(mapManager));
-        soldier.attach(mapManager);
+        buyUnit(factory.createSoldier(getHumanPlayer()));
+    }
+
+    /**
+     * Buys a unit for the human player and places it on the map.
+     *
+     * @param unit the unit to buy
+     */
+    private void buyUnit(final Unit unit) {
+        // The cell is checked before the payment, so that the player does not pay for a unit that cannot be placed
+        final Position position = unit.getPosition().getPosition();
+        if (!getMap().getCell(position).isFree()) {
+            throw new IllegalStateException("The cell is not free: " + position);
+        }
+        getHumanPlayer().buyUnit(unit);
+        updateMap(unit, List.of(mapManager));
+        unit.attach(mapManager);
     }
 
     /** 

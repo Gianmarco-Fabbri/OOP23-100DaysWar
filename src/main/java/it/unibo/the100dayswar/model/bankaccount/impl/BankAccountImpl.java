@@ -48,7 +48,7 @@ public class BankAccountImpl implements BankAccount {
     public void purchase(final int amount) {
         if (!canAfford(amount)) {
             LOGGER.log(Level.SEVERE, "Illegal state exception", new IllegalStateException());
-            throw new IllegalStateException();
+            throw new IllegalStateException("Not enough resources: " + this.balance + " out of " + amount);
         }
         setBalance(this.balance - amount);
     }

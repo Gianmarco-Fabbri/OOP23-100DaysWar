@@ -163,6 +163,20 @@ class PlayerTest {
     }
 
     @Test
+    void testBuyUnitInsufficient() {
+        final Unit soldier = new SoldierImpl(player);
+        final int remainingAmount = soldier.getBuyCost() - 1;
+        player.spendResources(player.getBankAccount().getBalance() - remainingAmount);
+        assertThrows(IllegalStateException.class,
+                () -> player.buyUnit(soldier),
+                "Buying a unit that costs more than the available resources should throw an exception");
+        assertTrue(player.getUnits().isEmpty(),
+                "The unit should not be added to the units set if the purchase fails");
+        assertEquals(remainingAmount, player.getBankAccount().getBalance(),
+                "The balance should not change if the purchase fails");
+    }
+
+    @Test
     void testUpgradeUnit() {
         final Buyable soldier = new SoldierImpl(player);
         player.addUnit((Unit) soldier);
