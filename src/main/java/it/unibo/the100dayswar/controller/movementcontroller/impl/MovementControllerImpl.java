@@ -72,7 +72,8 @@ public class MovementControllerImpl implements MovementController {
                 currentPosition.getY() + direction.getDeltaY()
             );
             try {
-                ((Movable) unit).movementRequest(
+                mainController.getGameInstance().getHumanPlayer().moveUnit(
+                    (Movable) unit,
                     new CellImpl(
                         targetPosition,
                         currentCell.isBuildable(),
@@ -82,7 +83,7 @@ public class MovementControllerImpl implements MovementController {
                 final Cell newCell = mainController.getMapController().getMap().getCell(unit.getPosition().getPosition());
                 mainController.getMapController().setSelectedCell(newCell);
                 mainController.getGameController().skip();
-            } catch (IllegalStateException ignored) {
+            } catch (IllegalStateException | IllegalArgumentException ignored) {
                 // Ignore invalid move
             }
         }
