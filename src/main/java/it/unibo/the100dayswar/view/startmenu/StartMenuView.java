@@ -1,180 +1,101 @@
 package it.unibo.the100dayswar.view.startmenu;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.util.Optional;
 
-import javax.swing.Icon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
+import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
-import it.unibo.the100dayswar.commons.utilities.impl.IconLoader;
-import it.unibo.the100dayswar.commons.utilities.impl.LoadPixelFont;
 import it.unibo.the100dayswar.view.backgroundpanel.BackgroundPanel;
 import it.unibo.the100dayswar.view.gameview.GameView;
 import it.unibo.the100dayswar.view.quit.ExitWindow;
 import it.unibo.the100dayswar.view.rules.RulesViewer;
+import it.unibo.the100dayswar.view.style.PixelButton;
+import it.unibo.the100dayswar.view.style.PixelPictures;
+import it.unibo.the100dayswar.view.window.ScreenManager;
 
 /**
- * Class that models the starting menu of the game.
+ * Class that models the start menu screen: the logo and the buttons on the left, to leave the castle visible.
  */
-public class StartMenuView extends JFrame {
+@SuppressFBWarnings(value = "SE_TRANSIENT_FIELD_NOT_RESTORED", justification = "The views are never serialized")
+public class StartMenuView extends BackgroundPanel {
     private static final long serialVersionUID = 1L;
-
     private static final String LOADING_PATH = null;    // The LOADING_PATH is 'null' by default. 
-    private static final String RESOURCES = "startmenu/";
-    private static final String BUTTON_GENERAL_ICON = RESOURCES + "genericbutton.jpg";
-    private static final String BACKGROUND_IMAGE = RESOURCES + "background2.jpg";
+    private static final String BACKGROUND_IMAGE = "/startmenu/background2.jpg";
+    private static final String LOGO = "/startmenu/simpleLogo.png";
+    private static final int LOGO_SIZE = 370;
+    private static final int LEFT = 64;
+    private static final int LOGO_GAP = 10;
+    private static final int BUTTON_GAP = 5;
+    private static final Dimension BUTTON = new Dimension(260, 58);
 
-    private static final int WIDTH = 200;
-    private static final int HEIGHT = 80;
-    private static final int MARGINS = 20;
-
+    private final transient ScreenManager screens;
     private final transient MainController mainController;
 
     /**
-     * Constructor of the class.
-     * @param mainController the main controller
-     */
-    public StartMenuView(final MainController mainController) {
-        super("The100DaysWar");
-        this.mainController = mainController;
-    }
-
-    /**
-     * Initialize the class.
+     * Constructor from mainController.
      * 
-     * @implNote this method must be final to avoid ConstructorCallsOverridableMethod.
+     * @param screens the manager of the screens
+     * @param mainController is the main controller of the game
      */
-    public final void initialize() {
-        SwingUtilities.invokeLater(() -> {
-            buildUI();
-            postInitialization();
-        });
+    public StartMenuView(final ScreenManager screens, final MainController mainController) {
+        super(BACKGROUND_IMAGE, TOP);
+        this.screens = screens;
+        this.mainController = mainController;
+        super.setLayout(new GridBagLayout());
+        final GridBagConstraints constraints = new GridBagConstraints();
+        constraints.gridx = 0;
+        constraints.weightx = 1;
+        constraints.anchor = GridBagConstraints.WEST;
+        constraints.insets = new Insets(0, LEFT, LOGO_GAP, 0);
+        super.add(new JLabel(PixelPictures.picture(LOGO, LOGO_SIZE)), constraints);
+        constraints.insets = new Insets(BUTTON_GAP, LEFT + (LOGO_SIZE - BUTTON.width) / 2, BUTTON_GAP, 0);
+        super.add(createButton("START", this::startAction), constraints);
+        super.add(createButton("RESUME", this::resumeAction), constraints);
+        super.add(createButton("RULES", () -> RulesViewer.show(screens, () -> { })), constraints);
+        super.add(createButton("EXIT", () -> ExitWindow.show(screens, mainController, () -> { })), constraints);
     }
 
     /**
-     * Builds the UI components.
-     */
-    private void buildUI() {
-        final JPanel panel = new BackgroundPanel(BACKGROUND_IMAGE);
-        panel.setLayout(new GridBagLayout());
-
-        final GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(MARGINS, MARGINS, MARGINS, MARGINS);
-
-        final Font buttonFont = LoadPixelFont.getFont();
-
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        final JButton btnStart = createButton("START", BUTTON_GENERAL_ICON, buttonFont);
-        btnStart.addActionListener(st -> startAction());
-        panel.add(btnStart, gbc);
-
-        gbc.gridy++;
-        final JButton btnResume = createButton("RESUME", BUTTON_GENERAL_ICON, buttonFont);
-        btnResume.addActionListener(re -> resumeAction());
-        panel.add(btnResume, gbc);
-
-        gbc.gridy++;
-        final JButton btnRules = createButton("RULES", BUTTON_GENERAL_ICON, buttonFont);
-        btnRules.addActionListener(ru -> rulesAction());
-        panel.add(btnRules, gbc);
-
-        gbc.gridy++;
-        final JButton btnExit = createButton("EXIT", BUTTON_GENERAL_ICON, buttonFont);
-        btnExit.addActionListener(ex -> exitAction());
-        panel.add(btnExit, gbc);
-
-        add(panel, BorderLayout.CENTER);
-    }
-
-    /**
-     * Final initialization step for frame configuration.
-     */
-    private void postInitialization() {
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setExtendedState(MAXIMIZED_BOTH);
-        setVisible(true);
-    }
-
-    /**
-     * Defines the actions after pressing START.
+     * Handles the start action. 
+     * Asks for the username and then shows the game.
      */
     private void startAction() {
-        final Optional<String> name = NameWindow.askUsername(this);
-        if (name.isPresent()) {
-            mainController.startNewGame(name.get());
-            new GameView(mainController).initialize();
-            dispose();
-        }
-    }
-
-    /**
-     * Defines the actions after pressing RESUME.
-     */
-    private void resumeAction() {
-        mainController.loadOldGame(LOADING_PATH).thenAccept(success -> {
-            SwingUtilities.invokeLater(() -> {
-                if (success) {
-                    new GameView(mainController).initialize();
-                    dispose();
-                } else {
-                    NoOldGameFoundWindow.show(this);
-                }
-            });
+        NameWindow.askUsername(screens, name -> {
+            mainController.startNewGame(name);
+            screens.showScreen(new GameView(screens, mainController));
         });
     }
 
     /**
-     * Defines the actions after pressing RULES.
+     * Handles the resume action. 
+     * Allows loading and resuming a saved game.
      */
-    private void rulesAction() {
-       new RulesViewer().intitialize();
+    private void resumeAction() {
+        mainController.loadOldGame(LOADING_PATH).thenAccept(success ->
+            SwingUtilities.invokeLater(() -> {
+                if (success) {
+                    screens.showScreen(new GameView(screens, mainController));
+                } else {
+                    NoOldGameFoundWindow.show(screens);
+                }
+            }));
     }
 
     /**
-     * Defines the actions after pressing EXIT.
-     */
-    private void exitAction() {
-        ExitWindow.showDialog(this, mainController);
-    }
-
-    /**
-     * Creates a button with the given text, icon, and font.
-     * 
+     * Creates a button of the menu.
+     *
      * @param text the text of the button
-     * @param iconPath the path to the button's icon
-     * @param font the font of the button
-     * @return the created button
+     * @param action what to do when it is pressed
+     * @return the button
      */
-    private JButton createButton(final String text, final String iconPath, final Font font) {
-        final Icon icon = IconLoader.loadIcon(iconPath);
-        final JButton button = new JButton(text, icon);
-        button.setFont(font);
-        button.setPreferredSize(new Dimension(WIDTH, HEIGHT));
-
-        button.setHorizontalTextPosition(SwingConstants.CENTER);
-        button.setVerticalTextPosition(SwingConstants.CENTER);
-
-        button.setForeground(Color.WHITE);
-
-        /*
-         * Sets the image as a background
-         */
-        button.setContentAreaFilled(false); 
-        button.setBorderPainted(false);
-        button.setFocusPainted(false);
-
+    private PixelButton createButton(final String text, final Runnable action) {
+        final PixelButton button = new PixelButton(text, 3, BUTTON);
+        button.addActionListener(event -> action.run());
         return button;
     }
 }

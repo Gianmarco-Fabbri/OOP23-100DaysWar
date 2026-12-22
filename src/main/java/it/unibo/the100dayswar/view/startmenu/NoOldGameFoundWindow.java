@@ -1,31 +1,24 @@
 package it.unibo.the100dayswar.view.startmenu;
 
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
+import it.unibo.the100dayswar.view.window.PixelDialog;
+import it.unibo.the100dayswar.view.window.ScreenManager;
 
 /**
- * Utility class that implements the Window that displays 
- * "No old game was found".
+ * Utility class for displaying a message when no previous save file is found.
  */
-public final class  NoOldGameFoundWindow {
-
+public final class NoOldGameFoundWindow {
     /**
-     * A private constructor to hide the implicit public one.
+     * Private constructor to hide the implicit public one.
      */
     private NoOldGameFoundWindow() {
     }
 
     /**
-     * Displays an error dialog with the message "No old game was found".
-     * 
-     * @param parent the parent frame or null if no parent is available
+     * Displays the message over the start menu.
+     *
+     * @param screens the manager of the screens
      */
-    public static void show(final JFrame parent) {
-        JOptionPane.showMessageDialog(
-            parent,
-            "No old game was found",
-            "Error",
-            JOptionPane.ERROR_MESSAGE
-        );
+    public static void show(final ScreenManager screens) {
+        PixelDialog.showMessage(screens, "NO SAVED GAME", "There is no war\nto resume yet.", () -> { });
     }
 }

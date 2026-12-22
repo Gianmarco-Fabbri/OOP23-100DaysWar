@@ -1,132 +1,86 @@
 package it.unibo.the100dayswar.view.joystick;
 
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+import java.util.function.Consumer;
 
-import javax.swing.JButton;
-import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import it.unibo.the100dayswar.controller.events.GameUpdateEvent;
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
+import it.unibo.the100dayswar.controller.shopcontroller.api.ShopController;
+import it.unibo.the100dayswar.controller.shopcontroller.api.ShopStatus;
+import it.unibo.the100dayswar.model.soldier.api.Soldier;
+import it.unibo.the100dayswar.model.tower.api.TowerType;
+import it.unibo.the100dayswar.view.style.PixelButton;
+import it.unibo.the100dayswar.view.style.PixelPanel;
+import it.unibo.the100dayswar.view.style.PixelPictures;
 
 /**
- * Class that represents the shop panel in the joystick view.
- * This panel allows the player to purchase or upgrade units.
+ * Class that models the view of the shop. Each button shows what it sells and its price,
+ * and it cannot be used until the player can buy it.
  */
-public class ShopView extends JPanel {
+@SuppressFBWarnings(value = "RV_RETURN_VALUE_IGNORED",
+    justification = "The view listens to the events of the game until it ends")
+public class ShopView extends PixelPanel {
     private static final long serialVersionUID = 1L;
-    private static final Dimension SIZE = new Dimension(200, 150);
-    private static final Dimension BUTTON_SIZE = new Dimension(200, 55);
-    private static final String ICON_BUTTON = "startmenu/genericbutton.jpg";
-    private static final float FONT_SIZE = 10f;
+    private static final int GAP = 8;
+    private static final int UNIT = 44;
+    private static final Dimension BUTTON = new Dimension(176, 52);
 
-    private final JButton buySoldier;
-    private final JButton buyBasicTower;
-    private final JButton buyAdvancedTower;
-    private final JButton upgradeUnit;
-
+    private final PixelButton soldier;
+    private final PixelButton basicTower;
+    private final PixelButton advancedTower;
+    private final PixelButton upgrade;
     private final transient MainController mainController;
 
     /**
-     * Constructor for the ShopView class.
-     * 
-     * @param mainController the main controller
+     * Constructor of the view.
+     *
+     * @param mainController the main controller of the game
      */
     public ShopView(final MainController mainController) {
+        super("SHOP");
         this.mainController = mainController;
-        super.setLayout(new GridBagLayout());
+        this.soldier = new PixelButton("SOLDIER", 1, BUTTON,
+            PixelPictures.picture("/units/soldier/soldier1.png", UNIT));
+        this.basicTower = new PixelButton("BASIC TOWER", 1, BUTTON,
+            PixelPictures.picture("/units/towers/human_basic1.png", UNIT));
+        this.advancedTower = new PixelButton("ADV. TOWER", 1, BUTTON,
+            PixelPictures.picture("/units/towers/human_advanced1.png", UNIT));
+        this.upgrade = new PixelButton("UPGRADE", 1, BUTTON, PixelPictures.icon("star", 2));
+        super.setLayout(new GridLayout(2, 2, GAP, GAP));
+        addButton(soldier, ShopController::buySoldier);
+        addButton(basicTower, ShopController::buyBasicTower);
+        addButton(advancedTower, ShopController::buyAdvancedTower);
+        addButton(upgrade, ShopController::upgradeUnit);
+        updateButtons();
+        mainController.getEventBus().on(GameUpdateEvent.class)
+            .subscribe(event -> SwingUtilities.invokeLater(this::updateButtons));
+    }
 
-        this.buySoldier = ButtonFactory.createCustomButton(
-            "Buy Soldier", 
-            ICON_BUTTON, 
-            BUTTON_SIZE, 
-            FONT_SIZE, 
-            Color.WHITE
-        );
-        this.buyBasicTower = ButtonFactory.createCustomButton(
-            "Buy Basic Tower", 
-            ICON_BUTTON, 
-            BUTTON_SIZE, 
-            FONT_SIZE, 
-            Color.WHITE
-        );
-        this.buyAdvancedTower = ButtonFactory.createCustomButton(
-            "Buy Advanced Tower", 
-            ICON_BUTTON, 
-            BUTTON_SIZE, 
-            FONT_SIZE, 
-            Color.WHITE
-        );
-        this.upgradeUnit = ButtonFactory.createCustomButton(
-            "Upgrade Unit", 
-            ICON_BUTTON, 
-            BUTTON_SIZE, 
-            FONT_SIZE, 
-            Color.WHITE
-        );
-
-        setButtonActions();
-        setupLayout();
-        super.setPreferredSize(SIZE);
+    private void addButton(final PixelButton button, final Consumer<ShopController> purchase) {
+        button.addActionListener(event -> {
+            purchase.accept(mainController.getShopController());
+            mainController.getEventBus().publish(new GameUpdateEvent());
+        });
+        super.add(button);
     }
 
     /**
-     * Disables all shop buttons.
+     * Shows the current prices and leaves usable only the buttons of what can be bought.
      */
-    public void disableButtons() {
-        this.buyBasicTower.setEnabled(false);
-        this.buySoldier.setEnabled(false);
-        this.buyAdvancedTower.setEnabled(false);
-        this.upgradeUnit.setEnabled(false);
-    }
-
-    /**
-     * Enables all shop buttons.
-     */
-    public void enableButtons() {
-        this.buyBasicTower.setEnabled(true);
-        this.buySoldier.setEnabled(true);
-        this.buyAdvancedTower.setEnabled(true);
-        this.upgradeUnit.setEnabled(true);
-    }
-
-    /**
-     * Sets the actions for the buttons.
-     */
-    private void setButtonActions() {
-        buySoldier.addActionListener(e -> {
-            mainController.getShopController().buySoldier();
-            mainController.getEventBus().publish(new GameUpdateEvent());
-        });
-        buyBasicTower.addActionListener(e -> {
-            mainController.getShopController().buyBasicTower();
-            mainController.getEventBus().publish(new GameUpdateEvent());
-        });
-        buyAdvancedTower.addActionListener(e -> {
-            mainController.getShopController().buyAdvancedTower();
-            mainController.getEventBus().publish(new GameUpdateEvent());
-        });
-        upgradeUnit.addActionListener(e -> {
-            mainController.getShopController().upgradeUnit();
-            mainController.getEventBus().publish(new GameUpdateEvent());
-        });
-    }
-
-    /**
-     * Arranges the buttons in the layout.
-     */
-    private void setupLayout() {
-        final GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        super.add(buySoldier, gbc);
-        gbc.gridy = 1;
-        super.add(buyBasicTower, gbc);
-        gbc.gridy = 2;
-        super.add(buyAdvancedTower, gbc);
-        gbc.gridy = 3;
-        super.add(upgradeUnit, gbc);
+    private void updateButtons() {
+        final ShopController shop = mainController.getShopController();
+        soldier.setPrice(String.valueOf(Soldier.DEFAULT_COST));
+        soldier.setUsable(shop.getSoldierStatus().getMessage());
+        basicTower.setPrice(String.valueOf(TowerType.BASIC.getPrice()));
+        basicTower.setUsable(shop.getTowerStatus(TowerType.BASIC).getMessage());
+        advancedTower.setPrice(String.valueOf(TowerType.ADVANCED.getPrice()));
+        advancedTower.setUsable(shop.getTowerStatus(TowerType.ADVANCED).getMessage());
+        upgrade.setPrice(shop.getUpgradePrice().map(String::valueOf)
+            .orElse(shop.getUpgradeStatus() == ShopStatus.MAX_LEVEL ? "MAX" : "-"));
+        upgrade.setUsable(shop.getUpgradeStatus().getMessage());
     }
 }

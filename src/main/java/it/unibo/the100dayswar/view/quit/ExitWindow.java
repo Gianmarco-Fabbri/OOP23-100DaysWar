@@ -1,187 +1,88 @@
 package it.unibo.the100dayswar.view.quit;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Window;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.FlowLayout;
 
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
-import it.unibo.the100dayswar.commons.utilities.impl.IconLoader;
-import it.unibo.the100dayswar.commons.utilities.impl.LoadPixelFont;
+import it.unibo.the100dayswar.view.backgroundpanel.FramedPanel;
+import it.unibo.the100dayswar.view.style.PixelButton;
+import it.unibo.the100dayswar.view.style.PixelPanel;
+import it.unibo.the100dayswar.view.style.PixelStyle;
+import it.unibo.the100dayswar.view.window.ScreenManager;
 
 /**
- * Utility class that implements the exitWindow after pressing the
- * Exit button in StartWindow.
+ * Class that models the panel that asks for a confirmation before closing the application.
  */
-public final class ExitWindow extends JDialog {
+@SuppressFBWarnings(value = "SE_TRANSIENT_FIELD_NOT_RESTORED", justification = "The views are never serialized")
+public final class ExitWindow extends FramedPanel {
     private static final long serialVersionUID = 1L;
+    private static final String BACKGROUND_PATH = "/startmenu/adventure.jpg";
+    private static final Dimension BUTTON = new Dimension(152, 56);
+    private static final int GAP = 18;
 
-    private static final String RESOURCES = "startmenu/";
-    private static final String BACKGROUND_PATH = RESOURCES + "adventure.jpg";
-
-    private static final float EXIT_WINDOW_TEXT_SIZE = 30f;
-    private static final Font FONT = LoadPixelFont.getFontWithSize(EXIT_WINDOW_TEXT_SIZE);
-    private static final float FONT_BUTTON_NORMALIZER = (float) 1.5;
-
-    private static final int WINDOW_WIDTH = 500;
-    private static final int WINDOW_HEIGHT = 600;
-
-    private static final int BUTTON_WIDTH = 70;
-    private static final int BUTTON_HEIGHT = 50;
-
+    private final transient ScreenManager screens;
     private final transient MainController mainController;
 
     /**
-     * Created a custom exit window.
-     * 
-     * @param parent the parent JFrame.
-     * @param mainController the main controller.
+     * Constructor of the panel.
+     *
+     * @param screens the manager of the screens
+     * @param mainController the main controller of the game
+     * @param onStay what to do if the player does not leave
      */
-    private ExitWindow(final JFrame parent, final MainController mainController) {
-        super(parent, "Exit Confirmation", true);
+    private ExitWindow(final ScreenManager screens, final MainController mainController, final Runnable onStay) {
+        super(BACKGROUND_PATH);
+        this.screens = screens;
         this.mainController = mainController;
-        final ImageIcon backgroundImage = (ImageIcon) IconLoader.loadIcon(BACKGROUND_PATH);
-
-        final JPanel backgroundPanel = createBackgroundPanel(backgroundImage);
-
-        final JLabel label = createLabel(FONT);
-        backgroundPanel.add(label, BorderLayout.CENTER);
-
-        final JPanel buttonPanel = createButtonPanel(FONT);
-        backgroundPanel.add(buttonPanel, BorderLayout.SOUTH);
-
-        postInitialization(backgroundPanel, parent);
+        final JLabel question = new JLabel("Are you sure?", SwingConstants.CENTER);
+        question.setFont(PixelStyle.font(2));
+        question.setForeground(PixelStyle.INK);
+        final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, GAP, 0));
+        buttons.setOpaque(false);
+        buttons.add(createButton("YES", this::exitGame));
+        buttons.add(createButton("NO", onStay));
+        final PixelPanel sheet = new PixelPanel("QUIT");
+        sheet.setLayout(new BorderLayout(0, GAP));
+        sheet.add(question, BorderLayout.CENTER);
+        sheet.add(buttons, BorderLayout.SOUTH);
+        super.add(sheet, BorderLayout.SOUTH);
     }
 
     /**
-     * Utility method to show the dialog.
-     * 
-     * @param parent the parent JFrame
-     * @param mainController the main controller
+     * Shows the panel over the current screen.
+     *
+     * @param screens the manager of the screens
+     * @param mainController the main controller of the game
+     * @param onStay what to do if the player does not leave
      */
-    public static void showDialog(final JFrame parent, final MainController mainController) {
-        new ExitWindow(parent, mainController).setVisible(true);
-    }
-
-    /**
-     * Creates the background panel from a given backgroundImage.
-     * 
-     * @param backgroundImage the image in the background
-     * 
-     * @return the background panel
-     */
-    private JPanel createBackgroundPanel(final ImageIcon backgroundImage) {
-        final JPanel backgroundPanel = new JPanel() {
-            private static final long serialVersionUID = 1L;
-
-            @Override
-            protected void paintComponent(final Graphics g) {
-                super.paintComponent(g);
-                if (backgroundImage != null) {
-                    g.drawImage(
-                        backgroundImage.getImage(),
-                        0, 0,
-                        getWidth(), getHeight(),
-                        this
-                    );
-                }
-            }
+    public static void show(final ScreenManager screens, final MainController mainController, final Runnable onStay) {
+        final Runnable close = () -> {
+            screens.closePanel();
+            onStay.run();
         };
-        backgroundPanel.setLayout(new BorderLayout());
-        backgroundPanel.setPreferredSize(new Dimension(WINDOW_WIDTH, WINDOW_HEIGHT));
+        screens.openPanel(new ExitWindow(screens, mainController, close), close);
+    }
 
-        return backgroundPanel;
+    private static PixelButton createButton(final String text, final Runnable action) {
+        final PixelButton button = new PixelButton(text, 2, BUTTON);
+        button.setFocusVisible(true);
+        button.addActionListener(event -> action.run());
+        return button;
     }
 
     /**
-     * Creates the label in which display the text.
-     * 
-     * @param font the font of the text
-     * 
-     * @return the label
+     * Closes the application. There is no game to stop if the player has not started one yet.
      */
-    private JLabel createLabel(final Font font) {
-        final JLabel label = new JLabel("Are you sure?");
-        label.setFont(font);
-        label.setForeground(Color.WHITE);
-        label.setHorizontalAlignment(SwingConstants.CENTER);
-
-        return label;
-    }
-
-    /**
-     * Creates a JPanel containing the two option buttons.
-     * 
-     * @param font the font of the texts in the button
-     * 
-     * @return the button panel
-     */
-    private JPanel createButtonPanel(final Font font) {
-        final float buttonFontSize = font.getSize2D() / FONT_BUTTON_NORMALIZER;
-        final Font buttonFont = font.deriveFont(buttonFontSize);
-
-        final JPanel buttonPanel = new JPanel();
-        buttonPanel.setOpaque(false);
-        final JButton yesButton = new JButton("Yes");
-        yesButton.setFont(buttonFont);
-        yesButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
-        final JButton noButton = new JButton("No");
-        noButton.setFont(buttonFont);
-        noButton.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
-
-        buttonPanel.add(yesButton);
-        buttonPanel.add(noButton);
-
-        yesButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                final Window[] windows = getWindows();
-                for (final Window window : windows) {
-                    window.dispose();
-                }
-                terminateThreads();
-            }
-        });
-
-        noButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(final ActionEvent e) {
-                dispose();
-            }
-        });
-
-        return buttonPanel;
-    }
-
-    /**
-     * Terminates all the threads that are running.
-     */
-    private void terminateThreads() {
-        mainController.getGameInstance().stopTimer();
-    }
-
-    /**
-     * Posts initialize the window.
-     * 
-     * @param backgroundPanel the background panel of the window
-     * @param parent the parent of the window
-     */
-    private void postInitialization(final JPanel backgroundPanel, final JFrame parent) {
-        this.getContentPane().add(backgroundPanel);
-        this.setResizable(false);
-        this.pack();
-        this.setLocationRelativeTo(parent);
+    private void exitGame() {
+        if (mainController.getGameInstance() != null) {
+            mainController.getGameInstance().stopTimer();
+        }
+        screens.quit();
     }
 }

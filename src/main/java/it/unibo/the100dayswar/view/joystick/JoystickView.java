@@ -1,117 +1,79 @@
 package it.unibo.the100dayswar.view.joystick;
 
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JComponent;
 import javax.swing.JPanel;
-import javax.swing.border.TitledBorder;
 
-import it.unibo.the100dayswar.commons.utilities.impl.LoadPixelFont;
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
-
-import javax.imageio.ImageIO;
-import javax.swing.BorderFactory;
-import java.awt.GridBagLayout;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.logging.Logger;
-import java.awt.AlphaComposite;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.GridBagConstraints;
+import it.unibo.the100dayswar.view.style.PixelPanel;
+import it.unibo.the100dayswar.view.window.ScreenManager;
 
 /**
- * Class that represents the main joystick view, combining
- * the MovementView, ShopView, and a placeholder panel into a single panel.
+ * Class that models the view of the commands: the shop, the orders to the soldiers and the menu.
  */
 public class JoystickView extends JPanel {
-
     private static final long serialVersionUID = 1L;
-    private static final int BORDER_THICKNESS = 5;
-    private static final float TITLE_FONT_SIZE = 15f;
-    private static final float BACKGROUND_OPACITY = 0.3f;
-    private final ShopView shopView;
-    private final MovementView movementView;
-    private final ControlView controlView;
-    private final transient BufferedImage backgroundImage;
+    private static final int WIDTH = 400;
+    private static final int GAP = 12;
+    private static final int LARGEST_GAP = 20;
 
     /**
-     * Constructor for the JoystickView class.
-     * 
-     * @param mainController the main controller
-     */
-    public JoystickView(final MainController mainController) {
-        this.backgroundImage = loadBackgroundImage();
-        super.setLayout(new GridBagLayout());
-        final GridBagConstraints gbc = new GridBagConstraints();
-
-        this.movementView = new MovementView(mainController);
-        this.shopView = new ShopView(mainController);
-        this.controlView = new ControlView(mainController);
-
-        customizePanel(this.movementView, "Movement");
-        customizePanel(this.shopView, "Shop");
-        customizePanel(this.controlView, "Control");
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.weightx = 1;
-        gbc.weighty = 1;
-        gbc.fill = GridBagConstraints.BOTH;
-        super.add(movementView, gbc);
-
-        gbc.gridx = 1;
-        super.add(shopView, gbc);
-
-        gbc.gridx = 2;
-        super.add(controlView, gbc);
-    }
-
-    /**
-     * Loads the background image.
-     * 
-     * @return the loaded image
-     */
-    private BufferedImage loadBackgroundImage() {
-        try (InputStream is = JoystickView.class.getResourceAsStream("/joystick/joystick_background.png")) {
-            if (is != null) {
-                return ImageIO.read(is);
-            } else {
-                throw new IllegalStateException("Image not found: /joystick/joystick_background.png");
-            }
-        } catch (IOException e) {
-            Logger.getLogger(JoystickView.class.getName()).severe("Error loading image: /joystick/joystick_background.png");
-        }
-        return null;
-    }
-
-    /**
-     * Customizes the given panel with a title, thicker border, and a custom font.
+     * Constructor of the view.
      *
-     * @param panel the panel to customize
-     * @param title the title for the panel
+     * @param screens the manager of the screens
+     * @param mainController the main controller of the game
      */
-    private void customizePanel(final JPanel panel, final String title) {
-        panel.setBorder(BorderFactory.createTitledBorder(
-            BorderFactory.createLineBorder(Color.BLACK, BORDER_THICKNESS),
-            title,
-            TitledBorder.CENTER,
-            TitledBorder.TOP,
-            LoadPixelFont.getFont().deriveFont(TITLE_FONT_SIZE),
-            Color.BLACK
-        ));
-        panel.setOpaque(false);
+    public JoystickView(final ScreenManager screens, final MainController mainController) {
+        super.setOpaque(false);
+        super.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        final PixelPanel orders = new PixelPanel("ORDERS");
+        orders.setLayout(new BorderLayout(GAP, 0));
+        orders.add(new MovementView(mainController), BorderLayout.WEST);
+        orders.add(new ControlView(mainController), BorderLayout.CENTER);
+        super.add(withHeights(new ShopView(mainController), Heights.SHOP));
+        super.add(createGap());
+        super.add(withHeights(orders, Heights.ORDERS));
+        super.add(createGap());
+        super.add(withHeights(new MenuView(screens, mainController), Heights.MENU));
     }
 
     /**
-     * {@inheritDoc}
+     * Enum that models the heights of the parts of the view.
      */
-    @Override
-    protected void paintComponent(final Graphics g) {
-        super.paintComponent(g);
-        if (backgroundImage != null) {
-            final Graphics2D g2d = (Graphics2D) g.create();
-            g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, BACKGROUND_OPACITY));
-            g2d.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
-            g2d.dispose();
+    private enum Heights {
+        SHOP(152, 172, 232),
+        ORDERS(192, 236, 320),
+        MENU(44, 48, 56);
+
+        private final int smallest;
+        private final int normal;
+        private final int largest;
+
+        Heights(final int smallest, final int normal, final int largest) {
+            this.smallest = smallest;
+            this.normal = normal;
+            this.largest = largest;
         }
+    }
+
+    /**
+     * Creates the space between two parts of the view.
+     *
+     * @return a space that grows a little with the window
+     */
+    public static Component createGap() {
+        return new Box.Filler(new Dimension(0, GAP), new Dimension(0, GAP), new Dimension(0, LARGEST_GAP));
+    }
+
+    private static JComponent withHeights(final JComponent component, final Heights heights) {
+        component.setMinimumSize(new Dimension(WIDTH, heights.smallest));
+        component.setPreferredSize(new Dimension(WIDTH, heights.normal));
+        component.setMaximumSize(new Dimension(WIDTH, heights.largest));
+        return component;
     }
 }

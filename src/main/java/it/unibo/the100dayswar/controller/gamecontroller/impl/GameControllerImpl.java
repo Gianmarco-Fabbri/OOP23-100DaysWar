@@ -1,14 +1,13 @@
 package it.unibo.the100dayswar.controller.gamecontroller.impl;
 
 import it.unibo.the100dayswar.controller.events.BattleResultEvent;
+import it.unibo.the100dayswar.controller.events.GameOverEvent;
 import it.unibo.the100dayswar.controller.gamecontroller.api.GameController;
 import it.unibo.the100dayswar.model.Model;
 import it.unibo.the100dayswar.model.fight.impl.BattleSoldierSoldierImpl;
 import it.unibo.the100dayswar.model.player.api.Player;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.unit.api.Unit;
-import it.unibo.the100dayswar.view.gameover.GameLoseView;
-import it.unibo.the100dayswar.view.gameover.GameWinView;
 
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
 
@@ -88,17 +87,15 @@ public class GameControllerImpl implements GameController {
     }
 
     /**
-     * Display the game over message.
+     * Signal to the views that the game is over.
      * 
      * @param winner the winner of the game
      */
     private void displayGameOver(final Player winner) {
         if (winner == null) {
             throw new IllegalStateException("Game ended in a draw");
-        } else if (winner.equals(mainController.getGameInstance().getHumanPlayer())) {
-            new GameWinView(mainController).initialize();
-        } else {
-            new GameLoseView(mainController).initialize();
         }
+        final boolean humanWon = winner.equals(mainController.getGameInstance().getHumanPlayer());
+        mainController.getEventBus().publish(new GameOverEvent(humanWon));
     }
 }

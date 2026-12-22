@@ -4,68 +4,69 @@ Initial Setup
 	• Both have 250 coins in their bank accounts.
 
 Game Structure
-	• The game is played over a 100-day cycle, where each day represents a turn for the player and the enemy.
-	The player can choose from a variety of actions during their turn, and each turn lasts for a few seconds in real time.
+	• The war lasts 100 days. The days pass by themselves, one every 4 seconds.
+	• After each of your moves the turn passes to the enemy, that moves immediately.
+	• If you do nothing for 4 days, the turn passes to the enemy anyway.
 
 Actions Available
-
-During their turn, the player can perform the following actions:
+	During their turn, the player can perform the following actions:
 
 	1. Buy Soldiers:
-	    Soldiers are offensive units that can move across the map and attack enemy troops or conquer cells.
-	    Soldiers can be upgraded to become stronger, up to a maximum level of 3.
+	Soldiers are offensive units that can move across the map and attack enemy troops or conquer cells.
 
 	2. Build Towers:
-	    Towers are defensive units that remain stationary on the map and attack enemy troops within their range.
-	    Players can build two types of towers:
-	        • Basic Towers: Cost less and have limited strength.
-	        • Advanced Towers: Cost more but have superior strength.
-		Towers can be upgraded to a maximum level of 3.
+	Towers are defensive units that remain stationary on the map and attack enemy troops within their range.
+	Players can build two types of towers:
+	• Basic Towers: Cost less and have limited strength.
+	• Advanced Towers: Cost more but have superior strength.
 
 	3. Upgrade Units:
-	        Both soldiers and towers can be upgraded to increase their combat effectiveness.
-	        Upgrading units requires coins, and higher levels provide better stats.
+	Both soldiers and towers can be upgraded to increase their combat effectiveness, up to a maximum level of 3.
+	Upgrading units requires coins, and higher levels provide better stats.
 
 	4. Move Soldiers:
-	        Soldiers can be moved across the map.
-	        A soldier cannot move to a cell occupied by another unit: to fight an enemy, use the Attack action.
+	Soldiers can be moved across the map.
+	A soldier cannot move to a cell occupied by another unit: to fight an enemy, use the Attack action.
 
 	5. Skip Turn:
-	        Players can choose to skip their turn and save their resources for later actions.
+	Players can choose to skip their turn and save their resources for later actions.
 
-    6. Attack:
-        When a soldier is near an enemy unit it can attack it.
+	6. Attack:
+	When a soldier is next to an enemy unit it can attack it.
 
 Resource Management
-	• Each turn, the player accumulates coins as a resource. Coins are used for:
+	Each day both the player and the enemy receive 50 coins. Coins are used for:
+	• Buying soldiers and towers.
+	• Upgrading the units.
 
 Combat Mechanics
-	• Initiating Combat:
-	        When a soldier enters a cell near another cell occupied by an enemy unit, you can choose to start a comabt.
-	The combat between 2 soldiers outcome is determined by a dice-rolling system:
-	    The number of dice rolled is proportional to the level of the soldiers involved.
-	    The unit with the highest total score wins the battle and the defeated is destroyed.
+	When a soldier is next to a cell occupied by an enemy unit, you can choose to start a combat.
+	The outcome of a combat between 2 soldiers is determined by a dice-rolling system:
+	• The number of dice rolled is proportional to the level of the soldiers involved.
+	• The soldier with the highest total score wins the battle and the defeated is destroyed.
+	• With the same score, both the soldiers are destroyed.
+	A soldier that attacks a tower damages it instead, without rolling the dice.
 
 Game Objectives
+	The game can be won in one of two ways:
 
-The game can be won in one of two ways:
 	1. Conquer the Enemy’s Spawn Point:
-	    If one of your soldiers successfully reaches and occupies the enemy’s spawn point, you win immediately.
+	If one of your soldiers successfully reaches and occupies the enemy’s spawn point, you win immediately.
 
-	2.	Control the Majority of the Map:
-	    If no spawn point is conquered by the end of the 100 days, the player who controls the majority of the map’s cells is declared the winner.
+	2. Control the Majority of the Map:
+	If no spawn point is conquered by the end of the 100 days, the player who controls the majority of the map’s cells is declared the winner.
 
 Additional Notes
 	The map cells can have different properties:
-	    • Buildable Cells: Where towers can be constructed.
-	    • Non-Buildable Cells: Impassable terrain or obstacles.
-	    • Spawn Cells: Critical cells representing the bases of the players.
-	    • Bonus Cells: Give 100 coins to the first player who moves a soldier onto them.
+	• Buildable Cells: Where towers can be constructed.
+	• Non-Buildable Cells: Impassable terrain or obstacles.
+	• Spawn Cells: Critical cells representing the bases of the players.
+	• Bonus Cells: Give 100 coins to the first player who moves a soldier onto them.
 
 Victory Conditions
 	Immediate Victory:
-	•	Conquering the enemy’s spawn point.
+	• Conquering the enemy’s spawn point.
 	Final Victory:
-	•	At the end of the game, the player with the highest percentage of cells conquered wins.
+	• At the end of the game, the player with the highest percentage of cells conquered wins.
 
-Enjoy planning your strategy, managing resources, and engaging in tactical combat to achieve victory!
+	Enjoy planning your strategy, managing resources, and engaging in tactical combat to achieve victory!

@@ -1,182 +1,90 @@
 package it.unibo.the100dayswar.view.pausemenu;
 
-import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.Window;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
-
-import it.unibo.the100dayswar.commons.utilities.impl.LoadPixelFont;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
-import it.unibo.the100dayswar.view.backgroundpanel.BackgroundPanel;
+import it.unibo.the100dayswar.view.backgroundpanel.FramedPanel;
 import it.unibo.the100dayswar.view.quit.ExitWindowFromPauseMenu;
 import it.unibo.the100dayswar.view.startmenu.StartMenuView;
+import it.unibo.the100dayswar.view.style.PixelButton;
+import it.unibo.the100dayswar.view.window.ScreenManager;
 
 /**
- * Class that implements the pause menu window.
+ * Class that models the pause menu panel in the game.
  */
-public class PauseMenu extends JDialog {
+@SuppressFBWarnings(value = "SE_TRANSIENT_FIELD_NOT_RESTORED", justification = "The views are never serialized")
+public final class PauseMenu extends FramedPanel {
     private static final long serialVersionUID = 1L;
-    private static final String SAVING_PATH = null;
+    private static final String BACKGROUND_IMAGE = "/pausemenu/pausebackground.jpg";
+    private static final int MARGINS = 14;
+    private static final Dimension BUTTON_SIZE = new Dimension(240, 72);
 
-    private static final float PAUSE_MENU_FONT_SIZE = 30f;
-    private static final Font FONT = LoadPixelFont.getFontWithSize(PAUSE_MENU_FONT_SIZE);
-
-    private static final String RESOURCES = "pausemenu/";
-    private static final String BACKGROUND_IMAGE = RESOURCES + "pausebackground.jpg";
-
-    private static final int MARGINS = 30;
-    private static final int BUTTON_WIDTH = 200;
-    private static final int BUTTON_HEIGHT = 60;
-    private static final Dimension BUTTON_SIZE = new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT);
-
-    private static final int POST_INIT_WIDTH = 500;
-    private static final int POST_INIT_HEIGHT = 600;
-
+    private final transient ScreenManager screens;
     private final transient MainController mainController;
 
     /**
-     * Constructor of the pausing window.
-     * 
-     * @param parent the panel frame of the pausing window
-     * @param mainController the main controller
+     * Constructor of the menu.
+     *
+     * @param screens the manager of the screens
+     * @param mainController the main controller of the application
      */
-    public PauseMenu(final JFrame parent, final MainController mainController) {
-        super(parent, "Paused", true);
+    private PauseMenu(final ScreenManager screens, final MainController mainController) {
+        super(BACKGROUND_IMAGE);
+        this.screens = screens;
         this.mainController = mainController;
+        super.setLayout(new GridBagLayout());
+        final GridBagConstraints constraints = new GridBagConstraints();
+        constraints.gridx = 0;
+        constraints.insets = new Insets(MARGINS, MARGINS, MARGINS, MARGINS);
+        super.add(createButton("RESUME", this::resumeGame), constraints);
+        super.add(createButton("MENU", this::returnToMainMenu), constraints);
+        super.add(createButton("EXIT", this::exitGame), constraints);
     }
 
     /**
-     * Pause the game and initialize the window.
+     * Pauses the game and shows the menu over it.
+     *
+     * @param screens the manager of the screens
+     * @param mainController the main controller of the application
      */
-    public void initialize() {
+    public static void show(final ScreenManager screens, final MainController mainController) {
+        final PauseMenu menu = new PauseMenu(screens, mainController);
         mainController.getGameInstance().pauseGame();
-        SwingUtilities.invokeLater(() -> {
-            buildUI();
-            postInitialization();
-        });
+        screens.openPanel(menu, menu::resumeGame);
     }
 
-    /**
-     * Build the UI.
-     */
-    private void buildUI() {
-        final JPanel panel = new BackgroundPanel(BACKGROUND_IMAGE);
-        panel.setLayout(new GridBagLayout());
-
-        final GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(MARGINS, MARGINS, MARGINS, MARGINS);
-
-        /*
-         * RESUME
-         */
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        final JButton btnResume = createButton("RESUME", FONT);
-        btnResume.addActionListener(e -> resumeGame());
-        panel.add(btnResume, gbc);
-
-        /*
-         * MAIN MENU
-         */
-        gbc.gridy++;
-        final JButton btnMainMenu = createButton("MENU", FONT);
-        btnMainMenu.addActionListener(e -> returnToMainMenu());
-        panel.add(btnMainMenu, gbc);
-
-        /*
-         * EXIT
-         */
-        gbc.gridy++;
-        final JButton btnExit = createButton("EXIT", FONT);
-        btnExit.addActionListener(e -> exitGame());
-        panel.add(btnExit, gbc);
-
-        add(panel, BorderLayout.CENTER);
-    }
-
-    /**
-     * Posts initialize the window.
-     */
-    private void postInitialization() {
-        setSize(POST_INIT_WIDTH, POST_INIT_HEIGHT);
-        setResizable(false);
-        setLocationRelativeTo(getParent());
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowClosing(final WindowEvent e) {
-                resumeGame();
-            }
-        });
-        setVisible(true);
-    }
-
-    /**
-     * Create a generic button from the given parameters.
-     * 
-     * @param text the text of the button
-     * @param font the font of the text
-     * 
-     * @return the button created
-     */
-    private JButton createButton(final String text, final Font font) {
-        final JButton button = new JButton(text);
-        button.setFont(font);
-        button.setPreferredSize(BUTTON_SIZE);
-        button.setHorizontalTextPosition(SwingConstants.CENTER);
-        button.setVerticalTextPosition(SwingConstants.BOTTOM);
+    private PixelButton createButton(final String text, final Runnable action) {
+        final PixelButton button = new PixelButton(text, 3, BUTTON_SIZE);
+        button.setFocusVisible(true);
+        button.addActionListener(event -> action.run());
         return button;
     }
 
     /**
-     * Reasume the game.
+     * Closes the menu and lets the days pass again.
      */
     private void resumeGame() {
+        screens.closePanel();
         mainController.getGameInstance().resumeGame();
-        dispose();
     }
 
     /**
-     * Returns to the main menu.
+     * Goes back to the main menu, after asking whether to save the game.
      */
     private void returnToMainMenu() {
-        SaveWindow.saveDialog(this, SAVING_PATH, mainController, saved -> {
-            if (saved) {
-                for (final Window window : getWindows()) {
-                    if (window instanceof JFrame || window instanceof JDialog) {
-                        window.dispose();
-                    }
-                }
-                new StartMenuView(mainController).initialize();
-            }
-        });
+        SaveWindow.askToSave(screens, mainController,
+            () -> screens.showScreen(new StartMenuView(screens, mainController)));
     }
 
     /**
-     * Quits the game.
+     * Closes the game, after asking for a confirmation and whether to save it.
      */
     private void exitGame() {
-        if (ExitWindowFromPauseMenu.exitDialog(this)) {
-            SaveWindow.saveDialog(this, SAVING_PATH, mainController, saved -> {
-                if (saved) {
-                    final Window[] windows = getWindows();
-                    for (final Window window : windows) {
-                        window.dispose();
-                    }
-                }
-            });
-        }
+        ExitWindowFromPauseMenu.askToExit(screens,
+            () -> SaveWindow.askToSave(screens, mainController, screens::quit));
     }
 }

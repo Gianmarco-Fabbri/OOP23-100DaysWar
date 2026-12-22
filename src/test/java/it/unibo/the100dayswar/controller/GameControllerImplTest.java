@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import io.reactivex.rxjava3.observers.TestObserver;
 import it.unibo.the100dayswar.controller.events.BattleResultEvent;
+import it.unibo.the100dayswar.controller.events.GameOverEvent;
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
 import it.unibo.the100dayswar.controller.maincontroller.impl.MainControllerImpl;
 import it.unibo.the100dayswar.model.cell.api.Cell;
@@ -101,6 +102,31 @@ class GameControllerImplTest {
                 "The attacker should survive only if its roll is the highest.");
         assertEquals(result.defenderRoll() > result.attackerRoll(), defender.currentHealth() > 0,
                 "The defender should survive only if its roll is the highest.");
+    }
+
+    /**
+     * Test that the end of the game is signaled only once, with the right winner.
+     */
+    @Test
+    void testGameOver() {
+        final TestObserver<GameOverEvent> subscriber = mainController.getEventBus().on(GameOverEvent.class).test();
+        mainController.getGameController().checkGameOver();
+        subscriber.assertNoValues();
+        placeSoldier(human, bot.getSpawnPoint());
+        mainController.getGameController().checkGameOver();
+        mainController.getGameController().checkGameOver();
+        subscriber.assertValues(new GameOverEvent(true));
+    }
+
+    /**
+     * Test that the human player loses if the bot reaches its spawn.
+     */
+    @Test
+    void testDefeat() {
+        final TestObserver<GameOverEvent> subscriber = mainController.getEventBus().on(GameOverEvent.class).test();
+        placeSoldier(bot, human.getSpawnPoint());
+        mainController.getGameController().checkGameOver();
+        subscriber.assertValues(new GameOverEvent(false));
     }
 
     /**

@@ -1,152 +1,93 @@
 package it.unibo.the100dayswar.view.joystick;
 
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.Consumer;
 
-import javax.swing.JButton;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import it.unibo.the100dayswar.commons.utilities.api.Position;
+import it.unibo.the100dayswar.commons.utilities.impl.Direction;
+import it.unibo.the100dayswar.commons.utilities.impl.PositionImpl;
 import it.unibo.the100dayswar.controller.events.GameUpdateEvent;
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
+import it.unibo.the100dayswar.controller.mapcontroller.api.MapController;
+import it.unibo.the100dayswar.controller.movementcontroller.api.MovementController;
+import it.unibo.the100dayswar.model.cell.api.Cell;
+import it.unibo.the100dayswar.view.style.PixelButton;
+import it.unibo.the100dayswar.view.style.PixelPictures;
 
-/** 
- * Class that represents the part of the joystick that 
- * contains the buttons to move a soldier around the map.
+/**
+ * Class that models the arrows that move the selected soldier, usable only towards the free cells.
  */
+@SuppressFBWarnings(
+    value = {"SE_TRANSIENT_FIELD_NOT_RESTORED", "RV_RETURN_VALUE_IGNORED", "MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR"},
+    justification = "The views are never serialized and they listen to the events that follow their construction")
 public class MovementView extends JPanel {
     private static final long serialVersionUID = 1L;
-    private static final Dimension SIZE = new Dimension(200, 200);
-    private static final int INSETS = 1;
-    private static final Dimension BUTTON_SIZE = new Dimension(210, 70);
-    private static final String ICON_BUTTON = "startmenu/genericbutton.jpg";
-    private static final float FONT_SIZE = 9f;
+    private static final int WIDTH = 174;
+    private static final int GAP = 2;
+    private static final int LARGEST_ARROW = 64;
+    private static final Dimension ARROW = new Dimension(56, 56);
 
-    private final JButton up;
-    private final JButton down;
-    private final JButton left;
-    private final JButton right;
-
+    private final Map<Direction, PixelButton> arrows;
     private final transient MainController mainController;
 
     /**
-     * Constructor for the MovementView class.
+     * Constructor of the view.
      *
-     * @param mainController  the main controller
+     * @param mainController the main controller of the game
      */
     public MovementView(final MainController mainController) {
         this.mainController = mainController;
-        super.setLayout(new GridBagLayout());
-        final GridBagConstraints gbc = createGridBagConstraints();
-
-        this.up = ButtonFactory.createCustomButton("UP", ICON_BUTTON, BUTTON_SIZE, FONT_SIZE, Color.WHITE);
-        this.down = ButtonFactory.createCustomButton("DOWN", ICON_BUTTON, BUTTON_SIZE, FONT_SIZE, Color.WHITE);
-        this.left = ButtonFactory.createCustomButton("LEFT", ICON_BUTTON, BUTTON_SIZE, FONT_SIZE, Color.WHITE);
-        this.right = ButtonFactory.createCustomButton("RIGHT", ICON_BUTTON, BUTTON_SIZE, FONT_SIZE, Color.WHITE);
-
-        setButtonActions();
-        arrangeButtons(gbc);
-        super.setPreferredSize(SIZE);
+        this.arrows = new EnumMap<>(Direction.class);
+        super.setOpaque(false);
+        super.setPreferredSize(new Dimension(WIDTH, WIDTH));
+        addArrow(Direction.UP, MovementController::moveUp);
+        addArrow(Direction.LEFT, MovementController::moveLeft);
+        addArrow(Direction.RIGHT, MovementController::moveRight);
+        addArrow(Direction.DOWN, MovementController::moveDown);
+        updateArrows();
+        mainController.getEventBus().on(GameUpdateEvent.class)
+            .subscribe(event -> SwingUtilities.invokeLater(this::updateArrows));
     }
 
     /**
-     * Disables all joystick buttons.
+     * {@inheritDoc}
      */
-    public void disableButtons() {
-        this.up.setEnabled(false);
-        this.down.setEnabled(false);
-        this.left.setEnabled(false);
-        this.right.setEnabled(false);
+    @Override
+    public void doLayout() {
+        final int side = Math.min(LARGEST_ARROW, (Math.min(getWidth(), getHeight()) - 2 * GAP) / 3);
+        final int left = (getWidth() - 3 * side) / 2 - GAP;
+        final int top = (getHeight() - 3 * side) / 2 - GAP;
+        arrows.forEach((direction, arrow) -> arrow.setBounds(
+            left + (1 + direction.getDeltaX()) * (side + GAP),
+            top + (1 + direction.getDeltaY()) * (side + GAP),
+            side, side));
     }
 
-    /**
-     * Enables all joystick buttons.
-     */
-    public void enableButtons() {
-        this.up.setEnabled(true);
-        this.down.setEnabled(true);
-        this.left.setEnabled(true);
-        this.right.setEnabled(true);
+    private void addArrow(final Direction direction, final Consumer<MovementController> move) {
+        final PixelButton arrow = new PixelButton("", 1, ARROW,
+            PixelPictures.icon(direction.name().toLowerCase(Locale.ROOT), 2));
+        arrow.addActionListener(event -> {
+            move.accept(mainController.getMovementController());
+            mainController.getEventBus().publish(new GameUpdateEvent());
+        });
+        arrows.put(direction, arrow);
+        super.add(arrow);
     }
 
-    /**
-     * Sets actions for the joystick buttons.
-     */
-    private void setButtonActions() {
-        up.addActionListener(e -> moveUp());
-        down.addActionListener(e -> moveDown());
-        left.addActionListener(e -> moveLeft());
-        right.addActionListener(e -> moveRight());
-    }
-
-    /**
-     * Moves the soldier up.
-     */
-    private void moveUp() {
-        mainController.getMovementController().moveUp();
-        mainController.getEventBus().publish(new GameUpdateEvent());
-    }
-
-    /**
-     * Moves the soldier down.
-     */
-    private void moveDown() {
-        mainController.getMovementController().moveDown();
-        mainController.getEventBus().publish(new GameUpdateEvent());
-    }
-
-    /**
-     * Moves the soldier to the left.
-     */
-    private void moveLeft() {
-        mainController.getMovementController().moveLeft();
-        mainController.getEventBus().publish(new GameUpdateEvent());
-    }
-
-    /**
-     * Moves the soldier to the right.
-     */
-    private void moveRight() {
-        mainController.getMovementController().moveRight();
-        mainController.getEventBus().publish(new GameUpdateEvent());
-    }
-
-    /**
-     * Arranges the buttons in the panel.
-     *
-     * @param gbc the GridBagConstraints to use.
-     */
-    private void arrangeButtons(final GridBagConstraints gbc) {
-        gbc.gridx = 1;
-        gbc.gridy = 0;
-        super.add(up, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        super.add(left, gbc);
-
-        gbc.gridx = 2;
-        gbc.gridy = 1;
-        super.add(right, gbc);
-
-        gbc.gridx = 1;
-        gbc.gridy = 2;
-        super.add(down, gbc);
-    }
-
-    /**
-     * Creates and configures the GridBagConstraints.
-     *
-     * @return a configured GridBagConstraints object
-     */
-    private GridBagConstraints createGridBagConstraints() {
-        final GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(INSETS, INSETS, INSETS, INSETS);
-        gbc.fill = GridBagConstraints.BOTH;
-        gbc.weightx = 1.0;
-        gbc.weighty = 1.0;
-        return gbc;
+    private void updateArrows() {
+        final MapController map = mainController.getMapController();
+        final Cell selected = map.getSelectedCell().getSecond();
+        final List<Position> free = map.getReachableCells().stream().map(Cell::getPosition).toList();
+        arrows.forEach((direction, arrow) -> arrow.setEnabled(selected != null && free.contains(new PositionImpl(
+            selected.getPosition().getX() + direction.getDeltaX(),
+            selected.getPosition().getY() + direction.getDeltaY()))));
     }
 }

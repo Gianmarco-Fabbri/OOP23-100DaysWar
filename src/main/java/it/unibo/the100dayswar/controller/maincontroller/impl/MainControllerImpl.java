@@ -25,7 +25,7 @@ import it.unibo.the100dayswar.model.ModelImpl;
 import it.unibo.the100dayswar.model.player.api.HumanPlayer;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.tower.api.Tower;
-import it.unibo.the100dayswar.view.startmenu.StartMenuView;
+import it.unibo.the100dayswar.view.window.GameWindow;
 
 
 /**
@@ -67,7 +67,7 @@ public class MainControllerImpl implements MainController {
      */
     @Override
     public void startGame() {
-        new StartMenuView(this).initialize();
+        new GameWindow(this).initialize();
     }
 
     /**
