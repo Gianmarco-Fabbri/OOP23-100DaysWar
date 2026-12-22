@@ -16,6 +16,7 @@ import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.commons.utilities.impl.Score;
 import it.unibo.the100dayswar.model.bot.api.BotPlayer;
 import it.unibo.the100dayswar.model.cell.api.Cell;
+import it.unibo.the100dayswar.model.cell.impl.CellImpl;
 import it.unibo.the100dayswar.model.pathfinder.impl.BfsPathFinder;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.soldier.impl.SoldierImpl;
@@ -84,7 +85,8 @@ public enum ActionType {
          */
         @Override
         protected boolean canPerform(final BotPlayer botPlayer) {
-            return botPlayer.getBankAccount().getBalance() >= TowerType.BASIC.getPrice();
+            return botPlayer.getBankAccount().getBalance() >= TowerType.BASIC.getPrice()
+                    && findRandomTowerPosition(botPlayer) != null;
         }
 
         /**
@@ -121,21 +123,51 @@ public enum ActionType {
 
         /**
          * Finds a random cell near the spawn point but not adjacent.
+         * The cell is outside the path of the soldiers, because a tower could close it.
          *
          * @param botPlayer The bot player placing the tower
          * @return A random cell where to put the tower, or null if no valid cell exists
          */
         private Cell findRandomTowerPosition(final BotPlayer botPlayer) {
             final Cell spawnPoint = botPlayer.getSpawnPoint();
+            final List<Cell> soldiersPath = findSoldiersPath(botPlayer);
 
-            // Filter cells: near the spawn point but not adjacent, and buildable
+            // Filter cells: near the spawn point but not adjacent, outside the path of the soldiers, and buildable
             final List<Cell> validCells = botPlayer.getAllCells().stream()
                     .filter(cell -> !cell.isAdiacent(spawnPoint))
                     .filter(cell -> isNearSpawn(cell, spawnPoint))
+                    .filter(cell -> !soldiersPath.contains(cell))
                     .filter(Cell::isFree)
                     .collect(Collectors.toList());
 
             return validCells.isEmpty() ? null : validCells.get(RANDOM.nextInt(validCells.size()));
+        }
+
+        /**
+         * Finds the path that the soldiers follow from the spawn point to the enemy's one.
+         * The soldiers on the map do not close it because, unlike the towers, they move.
+         *
+         * @param botPlayer The bot player that owns the soldiers
+         * @return The cells of the path, or an empty list if it is already closed
+         */
+        private List<Cell> findSoldiersPath(final BotPlayer botPlayer) {
+            final Set<Cell> cells = botPlayer.getAllCells().stream()
+                    .map(this::removeSoldier)
+                    .collect(Collectors.toSet());
+            return new BfsPathFinder(cells)
+                    .findPath(botPlayer.getSpawnPoint(), removeSoldier(botPlayer.getEnemySpawnPoint()));
+        }
+
+        /**
+         * Removes the soldier from a cell, without changing the map.
+         *
+         * @param cell The cell that can contain a soldier
+         * @return A free copy of the cell if there is a soldier on it, otherwise the cell itself
+         */
+        private Cell removeSoldier(final Cell cell) {
+            return cell.getUnit().filter(unit -> unit instanceof Soldier).isPresent()
+                    ? new CellImpl(cell.getPosition(), cell.isBuildable(), cell.isSpawn())
+                    : cell;
         }
 
         /**

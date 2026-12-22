@@ -1,14 +1,17 @@
 package it.unibo.the100dayswar.model.bot;
 
 import it.unibo.the100dayswar.commons.utilities.impl.Pair;
+import it.unibo.the100dayswar.model.cell.api.Cell;
 import it.unibo.the100dayswar.model.map.api.MapManager;
 import it.unibo.the100dayswar.model.map.impl.GameMapBuilderImpl;
 import it.unibo.the100dayswar.model.map.impl.MapManagerImpl;
+import it.unibo.the100dayswar.model.pathfinder.impl.BfsPathFinder;
 import it.unibo.the100dayswar.model.player.api.HumanPlayer;
 import it.unibo.the100dayswar.model.player.impl.HumanPlayerImpl;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.soldier.impl.SoldierImpl;
 import it.unibo.the100dayswar.model.tower.api.Tower;
+import it.unibo.the100dayswar.model.tower.impl.BasicTowerImpl;
 import it.unibo.the100dayswar.model.bot.api.BotPlayer;
 import it.unibo.the100dayswar.model.bot.api.DecisionMaker;
 import it.unibo.the100dayswar.model.bot.impl.ActionType;
@@ -19,15 +22,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class BotTest {
 
-    private static final int MAP_SIZE = 10;
+    private static final int MAP_SIZE = 30; // Big enough to have always room for the first tower of the bot
+    private static final int MOVES = 10;
 
     private MapManager mapManager;
     private BotPlayer bot;
@@ -90,5 +96,24 @@ class BotTest {
         bot.makeMove();
         assertNotEquals(bot.getSpawnPoint().getPosition(), soldier.getPosition().getPosition(),
             "The bot should move its soldier even if the enemy's spawn is occupied.");
+    }
+
+    @Test
+    void onlyPathTest() {
+        // The towers of the enemy leave only one path between the spawn cells
+        final HumanPlayer enemy = new HumanPlayerImpl("Player1", mapManager.getPlayerSpawn());
+        final List<Cell> path = new BfsPathFinder(bot.getAllCells())
+            .findPath(bot.getSpawnPoint(), bot.getEnemySpawnPoint());
+        bot.getAllCells().stream()
+            .filter(Cell::isFree)
+            .filter(cell -> !path.contains(cell))
+            .forEach(cell -> cell.setOccupation(Optional.of(new BasicTowerImpl(enemy, cell))));
+
+        IntStream.range(0, MOVES).forEach(move -> bot.makeMove());
+        assertEquals(Set.of(), bot.getTowers(),
+            "The bot should not close the path of its soldiers with a tower.");
+        assertTrue(bot.getSoldiers().stream()
+                .anyMatch(soldier -> !soldier.getPosition().getPosition().equals(bot.getSpawnPoint().getPosition())),
+            "The bot should move its soldiers along the path.");
     }
 }

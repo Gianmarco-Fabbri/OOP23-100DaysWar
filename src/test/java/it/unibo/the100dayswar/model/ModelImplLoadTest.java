@@ -24,8 +24,8 @@ import it.unibo.the100dayswar.model.cell.api.Cell;
 import it.unibo.the100dayswar.model.player.api.Player;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.soldier.impl.SoldierImpl;
-import it.unibo.the100dayswar.model.tower.api.Tower;
 import it.unibo.the100dayswar.model.tower.api.TowerType;
+import it.unibo.the100dayswar.model.unit.api.Unit;
 
 /**
  * Tests that a saved game can be loaded and continued.
@@ -137,14 +137,14 @@ class ModelImplLoadTest {
     @Test
     void testBotKeepsPlaying() {
         final Player bot = loadedGame.getBotPlayer();
-        // Without units, the next move of the bot is always to buy a tower
+        // Without units, the next move of the bot is always to buy one
         bot.getUnits().forEach(unit -> unit.setHealth(0));
         bot.earnResources(EARNED_AMOUNT);
         loadedGame.skipTurn();
 
-        final Tower tower = bot.getTowers().stream().findFirst().orElseThrow();
-        assertEquals(Optional.of(tower), loadedGame.getMap().getCell(tower.getPosition().getPosition()).getUnit(),
-                "The new tower of the bot should be on the map.");
+        final Unit newUnit = bot.getUnits().stream().findFirst().orElseThrow();
+        assertEquals(Optional.of(newUnit), loadedGame.getMap().getCell(newUnit.getPosition().getPosition()).getUnit(),
+                "The new unit of the bot should be on the map.");
     }
 
     /**
