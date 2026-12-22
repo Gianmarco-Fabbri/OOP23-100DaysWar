@@ -1,221 +1,275 @@
 package it.unibo.the100dayswar.view.map;
 
-import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
-import it.unibo.the100dayswar.controller.mapcontroller.api.MapController;
-
-import javax.imageio.ImageIO;
-import javax.swing.JPanel;
-
-import java.awt.event.MouseEvent;
-import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GraphicsEnvironment;
 import java.awt.Image;
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.Toolkit;
 import java.awt.event.MouseAdapter;
-import java.io.IOException;
-import java.net.URL;
+import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
+import javax.swing.ImageIcon;
+import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import it.unibo.the100dayswar.commons.utilities.api.Position;
+import it.unibo.the100dayswar.commons.utilities.impl.IconLoader;
 import it.unibo.the100dayswar.controller.events.BattleResultEvent;
 import it.unibo.the100dayswar.controller.events.GameUpdateEvent;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
-import it.unibo.the100dayswar.commons.utilities.impl.Pair;
+import it.unibo.the100dayswar.controller.events.TowerShotEvent;
+import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
+import it.unibo.the100dayswar.controller.mapcontroller.api.MapController;
 import it.unibo.the100dayswar.model.cell.api.Cell;
-import it.unibo.the100dayswar.model.unit.api.Unit;
-import it.unibo.the100dayswar.commons.utilities.api.Position;
+import it.unibo.the100dayswar.view.notice.NoticeView;
+import it.unibo.the100dayswar.view.style.FrameTimer;
+import it.unibo.the100dayswar.view.style.PixelPainter;
+import it.unibo.the100dayswar.view.style.PixelPictures;
+import it.unibo.the100dayswar.view.style.PixelStyle;
+import it.unibo.the100dayswar.view.style.Side;
 
 /**
- * View for rendering the game map with a background image and a grid overlay.
+ * Class that models the view of the map, whose cells are as large as the available space allows.
  */
-@SuppressFBWarnings({"SE_TRANSIENT_FIELD_NOT_RESTORED", "RV_RETURN_VALUE_IGNORED"})
+@SuppressFBWarnings(
+    value = {"SE_TRANSIENT_FIELD_NOT_RESTORED", "RV_RETURN_VALUE_IGNORED", "MC_OVERRIDABLE_METHOD_CALL_IN_CONSTRUCTOR"},
+    justification = "The views are never serialized and they listen to the events that follow their construction")
 public class MapView extends JPanel {
-
     private static final long serialVersionUID = 1L;
-    private static final int CELL_SIZE = 50;
-    private static final int OPACITY = 64;
-    private static final int ARC_SIZE = 12;
-    private static final float FONT_SIZE = 15f;
-    private static final int MESSAGE_DURATION = 3000;
-    private static final int MESSAGE_Y_OFFSET = 5;
-    private static final String MAP_IMAGE_PATH = "/map/map.png";
-    private final transient Image mapImage;
-    private final transient Map<String, Image> cellImageCache;
+    private static final String CURSOR_PATH = "/icons/cursor.png";
+    private static final int CELL_SIZE = 72;
+    private static final int LARGEST_CELL = 120;
+    private static final int GROUND_SQUARE = 4;
+    private static final int FRAME = 4;
+    private static final int FRAME_SIZE = PixelPainter.frameThickness(FRAME);
+
     private final transient MainController mainController;
-    private String battleMessage;
-    private transient javax.swing.Timer battleMessageTimer;
+    private final transient MapScene scene;
+    private final transient FrameTimer timer;
+    private final transient List<TowerShotEvent> shots;
+    private final transient List<Runnable> waiting;
+    private transient Optional<Position> selected;
+    private transient List<Position> reachable;
+    private transient List<Position> attackable;
+    private transient BiConsumer<Rectangle, Side> bonusListener;
+    private transient Consumer<TowerShotEvent> hitListener;
+    private transient BufferedImage ground;
+    private boolean afterFight;
+    private long lastFrame;
 
     /**
-     * Constructor for MapView.
-     * @param mainController the main controller
+     * Constructor of the view.
+     *
+     * @param mainController the main controller of the game
      */
     public MapView(final MainController mainController) {
         this.mainController = mainController;
-        this.cellImageCache = new HashMap<>();
-        this.mapImage = loadImage(MAP_IMAGE_PATH);
-        super.setLayout(null);
-
+        this.scene = new MapScene(mainController.getMapController().getCellsView());
+        this.timer = new FrameTimer(this::nextFrame);
+        this.shots = new ArrayList<>();
+        this.waiting = new ArrayList<>();
+        this.selected = Optional.empty();
+        this.reachable = List.of();
+        this.attackable = List.of();
+        this.bonusListener = (cell, side) -> { };
+        this.hitListener = event -> { };
+        super.setOpaque(true);
+        super.setBackground(PixelStyle.INK);
+        super.setCursor(createCursor());
         super.addMouseListener(new MouseAdapter() {
             @Override
-            public void mouseClicked(final MouseEvent e) {
-                handleCellClick(e.getX(), e.getY());
+            public void mousePressed(final MouseEvent event) {
+                handleCellClick(event.getPoint());
             }
         });
-
+        mainController.getEventBus().on(TowerShotEvent.class).subscribe(shots::add);
+        mainController.getEventBus().on(BattleResultEvent.class).subscribe(event -> this.afterFight = true);
         mainController.getEventBus().on(GameUpdateEvent.class)
-                .subscribe(event -> SwingUtilities.invokeLater(this::repaint));
-
-        mainController.getEventBus().on(BattleResultEvent.class)
-                .subscribe(event -> SwingUtilities.invokeLater(() -> showBattleResult(event)));
+            .subscribe(event -> SwingUtilities.invokeLater(this::updateMap));
     }
 
     /**
-     * Loads an image from the given path.
-     * @param path the image path.
-     * @return the loaded Image.
-     */
-    private Image loadImage(final String path) {
-        try {
-            final URL imageUrl = MapView.class.getResource(path);
-            if (imageUrl != null) {
-                return ImageIO.read(imageUrl);
-            } else {
-                throw new IllegalStateException("Image not found: " + path);
-            }
-        } catch (IOException e) {
-            Logger.getLogger(MapView.class.getName()).log(Level.SEVERE, "Error loading image: " + path, e);
-            return null;
-        }
-    }
-
-    /**
-     * Paints the map view.
-     * @param g the graphics object.
-     */
-    @Override
-    protected void paintComponent(final Graphics g) {
-        super.paintComponent(g);
-        final MapController mapController = mainController.getMapController();
-        final int totalWidth = mapController.getMapWidth() * CELL_SIZE;
-        final int totalHeight = mapController.getMapHeight() * CELL_SIZE;
-        if (mapImage != null) {
-            g.drawImage(mapImage, 0, 0, totalWidth, totalHeight, this);
-        }
-
-        final List<CellView> cellsView = mapController.getCellsView();
-
-        final Pair<Unit, Cell> controllerSelected = mapController.getSelectedCell();
-        final Position selectedPos = controllerSelected.getSecond() != null ? controllerSelected.getSecond().getPosition() : null;
-
-        for (final CellView cellView : cellsView) {
-            final int xPos = cellView.getX() * CELL_SIZE;
-            final int yPos = cellView.getY() * CELL_SIZE;
-
-            final String imagePath = cellView.getImagePath();
-            final Image cellImage = cellImageCache.computeIfAbsent(imagePath, this::loadImage);
-            if (cellImage != null) {
-                g.drawImage(cellImage, xPos, yPos, CELL_SIZE, CELL_SIZE, this);
-            }
-
-            g.setColor(Color.BLACK);
-            g.drawRect(xPos, yPos, CELL_SIZE, CELL_SIZE);
-
-            if (selectedPos != null && cellView.getX() == selectedPos.getX() && cellView.getY() == selectedPos.getY()) {
-                g.setColor(new Color(0, 0, 0, OPACITY));
-                g.fillRect(xPos, yPos, CELL_SIZE, CELL_SIZE);
-            }
-        }
-
-        if (battleMessage != null) {
-            final int boxPadding = 10;
-            final int boxHeight = 36;
-            final int boxY = 8;
-            final java.awt.FontMetrics fm = g.getFontMetrics(g.getFont().deriveFont(java.awt.Font.BOLD, FONT_SIZE));
-            final int textWidth = fm.stringWidth(battleMessage);
-            final int boxWidth = textWidth + boxPadding * 2;
-            final int boxX = (getWidth() - boxWidth) / 2;
-            g.setColor(new Color(0, 0, 0, 180));
-            g.fillRoundRect(boxX, boxY, boxWidth, boxHeight, ARC_SIZE, ARC_SIZE);
-            g.setColor(Color.WHITE);
-            g.setFont(g.getFont().deriveFont(java.awt.Font.BOLD, FONT_SIZE));
-            g.drawString(battleMessage,
-                this.getWidth() / 2 - g.getFontMetrics().stringWidth(battleMessage) / 2,
-                boxY + boxHeight / 2 + MESSAGE_Y_OFFSET);
-        }
-    }
-
-    /**
-     * Returns the preferred size of the map view.
-     * @return the preferred size.
-     */
-    @Override
-    public Dimension getPreferredSize() {
-        return new Dimension(
-            mainController.getMapController().getMapWidth() * CELL_SIZE,
-            mainController.getMapController().getMapHeight() * CELL_SIZE
-            );
-    }
-
-    /**
-     * Handles cell click and retrieves the clicked cell data.
+     * Returns the side that the map needs to have whole cells.
      *
-     * @param mouseX the X coordinate of the mouse click
-     * @param mouseY the Y coordinate of the mouse click
+     * @param space the available space
+     * @return the side with the frame
      */
-    private void handleCellClick(final int mouseX, final int mouseY) {
-        final int cellX = mouseX / CELL_SIZE;
-        final int cellY = mouseY / CELL_SIZE;
-        final Optional<CellView> clickedCell = mainController.getMapController().getCellsView().stream()
-                .filter(cell -> cell.getX() == cellX && cell.getY() == cellY)
-                .findFirst();
-
-        clickedCell.ifPresent(cell -> {
-            mainController.getMapController().onCellClick(cellX, cellY);
-            repaint();
-        });
+    public int fitSide(final int space) {
+        final MapController map = mainController.getMapController();
+        final int cells = Math.max(map.getMapWidth(), map.getMapHeight());
+        final int cell = Math.min(LARGEST_CELL, (space - 2 * FRAME_SIZE) / cells / GROUND_SQUARE * GROUND_SQUARE);
+        return Math.max(GROUND_SQUARE, cell) * cells + 2 * FRAME_SIZE;
     }
 
     /**
-     * Displays the battle result overlay for 3 seconds.
+     * Sets who has to know when a bonus is taken.
      *
-     * @param event the BattleResultEvent carrying roll values and outcome
+     * @param listener it receives the bounds of the cell in this view and the side of who took the bonus
      */
-    private void showBattleResult(final BattleResultEvent event) {
-        if (event.type() == BattleResultEvent.BattleType.SOLDIER_VS_SOLDIER) {
-            final String winner;
-            if (event.attackerWon()) {
-                winner = "\u2713 Vittoria!";
-            } else if (event.attackerRoll() == event.defenderRoll()) {
-                winner = "\u26A0 Pareggio! Entrambi eliminati";
-            } else {
-                winner = "\u2717 Sconfitta!";
-            }
-            this.battleMessage = "\u2694 Tu: " + event.attackerRoll()
-                    + "  Nemico: " + event.defenderRoll() + "  " + winner;
-        } else if (event.type() == BattleResultEvent.BattleType.TOWER_VS_SOLDIER) {
-            this.battleMessage = "\uD83D\uDDFC Torre colpisce! Danno: " + event.towerDamage()
-                + " (Vita: " + event.targetHealth() + ")";
-        }
+    public void setBonusListener(final BiConsumer<Rectangle, Side> listener) {
+        this.bonusListener = listener;
+    }
 
-        if (battleMessageTimer != null && battleMessageTimer.isRunning()) {
-            battleMessageTimer.stop();
+    /**
+     * Sets who has to know when a shot reaches a soldier.
+     *
+     * @param listener it receives the event of the shot
+     */
+    public void setHitListener(final Consumer<TowerShotEvent> listener) {
+        this.hitListener = listener;
+    }
+
+    /**
+     * Does something when all that is moving on the map has stopped.
+     *
+     * @param action what to do
+     */
+    public void whenStill(final Runnable action) {
+        this.waiting.add(action);
+        this.timer.start();
+    }
+
+    /**
+     * Shows the current state of the map, moving the units that have changed cell.
+     */
+    public final void updateMap() {
+        final MapController map = mainController.getMapController();
+        final long now = System.currentTimeMillis();
+        scene.update(map.getCellsView(), List.copyOf(shots), now, afterFight ? NoticeView.ROLL_TIME : 0);
+        shots.clear();
+        afterFight = false;
+        selected = Optional.ofNullable(map.getSelectedCell().getSecond()).map(Cell::getPosition);
+        reachable = map.getReachableCells().stream().map(Cell::getPosition).toList();
+        attackable = map.getAttackableCells().stream().map(Cell::getPosition).toList();
+        if (scene.isRunning(now)) {
+            timer.start();
         }
-        battleMessageTimer = new javax.swing.Timer(MESSAGE_DURATION, e -> {
-            this.battleMessage = null;
-            repaint();
-        });
-        battleMessageTimer.setRepeats(false);
-        battleMessageTimer.start();
         repaint();
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Dimension getPreferredSize() {
+        final MapController map = mainController.getMapController();
+        return new Dimension(
+            map.getMapWidth() * CELL_SIZE + 2 * FRAME_SIZE,
+            map.getMapHeight() * CELL_SIZE + 2 * FRAME_SIZE);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected void paintComponent(final Graphics graphics) {
+        super.paintComponent(graphics);
+        final MapController map = mainController.getMapController();
+        final long now = System.currentTimeMillis();
+        final Rectangle area = getMapArea();
+        final Graphics2D content = (Graphics2D) graphics.create();
+        PixelPainter.frame(content, area.x - FRAME_SIZE, area.y - FRAME_SIZE,
+            area.width + 2 * FRAME_SIZE, area.height + 2 * FRAME_SIZE, FRAME);
+        content.translate(area.x, area.y);
+        content.drawImage(getGround(area.getSize()), 0, 0, area.width, area.height, null);
+        final MapPainter painter = new MapPainter(content, getCellSize());
+        final List<CellView> cells = scene.getCells(now);
+        painter.paintTerritories(cells);
+        painter.paintGrid(map.getMapWidth(), map.getMapHeight());
+        scene.getConquests(now).forEach(conquest -> painter.paintConquest(conquest, now));
+        cells.forEach(painter::paintTerrain);
+        if (!scene.isActing(now)) {
+            reachable.forEach(painter::paintReachable);
+            attackable.forEach(position -> painter.paintCorners(position, PixelStyle.RED));
+        }
+        selected.ifPresent(position -> painter.paintCorners(position, PixelStyle.YELLOW));
+        scene.getSprites(now).forEach(painter::paintUnit);
+        scene.getShots(now).forEach(shot -> painter.paintShot(shot, now));
+        scene.getDamages(now).forEach(damage -> painter.paintDamage(damage, now));
+        content.dispose();
+    }
+
+    /**
+     * Prepares the next frame.
+     *
+     * @return true if the map is still moving
+     */
+    private boolean nextFrame() {
+        final long now = System.currentTimeMillis();
+        scene.getBonuses(lastFrame, now).forEach(cell -> bonusListener.accept(getBounds(cell), cell.owner()));
+        scene.getHits(lastFrame, now).forEach(hitListener);
+        lastFrame = now;
+        repaint();
+        if (scene.isRunning(now)) {
+            return true;
+        }
+        final List<Runnable> actions = List.copyOf(waiting);
+        waiting.clear();
+        actions.forEach(Runnable::run);
+        return false;
+    }
+
+    private void handleCellClick(final Point point) {
+        final Rectangle area = getMapArea();
+        if (area.contains(point)) {
+            final int cell = getCellSize();
+            mainController.getMapController().onCellClick((point.x - area.x) / cell, (point.y - area.y) / cell);
+            mainController.getEventBus().publish(new GameUpdateEvent());
+        }
+    }
+
+    private int getCellSize() {
+        final MapController map = mainController.getMapController();
+        final int space = Math.min(
+            (getWidth() - 2 * FRAME_SIZE) / map.getMapWidth(),
+            (getHeight() - 2 * FRAME_SIZE) / map.getMapHeight());
+        return Math.max(1, space);
+    }
+
+    /**
+     * Returns the bounds of the cells, without the frame: the drawing and the clicks must share them.
+     *
+     * @return the bounds in this view
+     */
+    private Rectangle getMapArea() {
+        final MapController map = mainController.getMapController();
+        final int width = getCellSize() * map.getMapWidth();
+        final int height = getCellSize() * map.getMapHeight();
+        return new Rectangle((getWidth() - width) / 2, (getHeight() - height) / 2, width, height);
+    }
+
+    private Rectangle getBounds(final CellView cell) {
+        final Rectangle area = getMapArea();
+        final int side = getCellSize();
+        return new Rectangle(area.x + cell.x() * side, area.y + cell.y() * side, side, side);
+    }
+
+    private Image getGround(final Dimension size) {
+        final int width = Math.max(1, size.width / GROUND_SQUARE);
+        final int height = Math.max(1, size.height / GROUND_SQUARE);
+        if (ground == null || ground.getWidth() != width || ground.getHeight() != height) {
+            // The images reduced for the previous size are not needed any more
+            PixelPictures.clear();
+            ground = GroundPainter.draw(width, height);
+        }
+        return ground;
+    }
+
+    private Cursor createCursor() {
+        if (GraphicsEnvironment.isHeadless()) {
+            return Cursor.getDefaultCursor();
+        }
+        final Image image = ((ImageIcon) IconLoader.loadIcon(CURSOR_PATH)).getImage();
+        return Toolkit.getDefaultToolkit().createCustomCursor(image, new Point(1, 1), "sword");
+    }
 }

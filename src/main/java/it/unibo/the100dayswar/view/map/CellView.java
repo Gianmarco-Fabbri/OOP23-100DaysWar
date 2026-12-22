@@ -1,74 +1,25 @@
 package it.unibo.the100dayswar.view.map;
 
-import java.util.Objects;
-import java.io.Serializable;
+import java.util.Optional;
 
-import it.unibo.the100dayswar.commons.utilities.api.Position;
-import it.unibo.the100dayswar.commons.utilities.impl.PositionImpl;
+import it.unibo.the100dayswar.view.style.Side;
 
 /**
- * Represents a cell view.
+ * Record that represents the view of a cell of the map.
+ *
+ * @param x the x coordinate
+ * @param y the y coordinate
+ * @param terrain what is drawn on the cell, under the unit
+ * @param owner the side that owns the cell
+ * @param unit the unit on the cell
+ * @param bonusTaken true if the cell had a bonus that has already been taken
  */
-public class CellView implements Serializable {
-    private static final long serialVersionUID = 1L;
-    private final Position position;
-    private final String imagePath;
-
-    /**
-     * Creates a new cell view.
-     * 
-     * @param pos the position of the cell.
-     * @param imagePath the path of the image.
-     */
-    public CellView(final Position pos, final String imagePath) {
-       this.position = new PositionImpl(pos);
-        this.imagePath = imagePath;
-    }
-
-    /**
-     * Returns the x coordinate of the cell.
-     * @return the x coordinate.
-      */
-    public int getX() {
-        return this.position.getX();
-    }
-
-    /**
-     * Returns the y coordinate of the cell.
-     * @return the y coordinate.
-     */
-    public int getY() {
-        return this.position.getY();
-    }
-
-    /**
-     * Returns the path of the image of the cell.
-     * @return the path of the image.
-     */
-    public String getImagePath() {
-        return imagePath;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        final CellView cellView = (CellView) obj;
-        return this.getX() == cellView.getX() && this.getY() == cellView.getY();
-    }
-
-    /** 
-     * {@inheritDoc}
-     */
-    @Override
-    public int hashCode() {
-        return Objects.hash(this.getX(), this.getY());
-}
+public record CellView(
+    int x,
+    int y,
+    Terrain terrain,
+    Side owner,
+    Optional<UnitView> unit,
+    boolean bonusTaken
+) {
 }

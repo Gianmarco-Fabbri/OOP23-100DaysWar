@@ -1,30 +1,43 @@
 package it.unibo.the100dayswar.controller.events;
 
+import java.util.List;
+
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+
 /**
- * Record representing the result of a battle to be handled by the UI.
+ * Record representing the result of a battle between two soldiers to be handled by the UI.
  * 
- * @param type the type of battle
- * @param attackerRoll the attacker roll
- * @param defenderRoll the defender roll
- * @param attackerWon if the attacker won
- * @param towerDamage if the type is TOWER_VS_SOLDIER, the damage dealt
- * @param targetHealth if the type is TOWER_VS_SOLDIER, the remaining health
+ * @param attackerDice the faces of the dice rolled by the attacker
+ * @param defenderDice the faces of the dice rolled by the defender
  */
-public record BattleResultEvent(
-    BattleType type,
-    int attackerRoll,
-    int defenderRoll,
-    boolean attackerWon,
-    int towerDamage,
-    int targetHealth
-) {
+@SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "The lists are copies that cannot be modified")
+public record BattleResultEvent(List<Integer> attackerDice, List<Integer> defenderDice) {
     /**
-     * Enum for the battle type.
+     * Constructor of the event.
+     * 
+     * @param attackerDice the faces of the dice rolled by the attacker
+     * @param defenderDice the faces of the dice rolled by the defender
      */
-    public enum BattleType {
-        /** Soldier vs Soldier battle. */
-        SOLDIER_VS_SOLDIER,
-        /** Tower vs Soldier battle. */
-        TOWER_VS_SOLDIER
+    public BattleResultEvent(final List<Integer> attackerDice, final List<Integer> defenderDice) {
+        this.attackerDice = List.copyOf(attackerDice);
+        this.defenderDice = List.copyOf(defenderDice);
+    }
+
+    /**
+     * Gets the total roll of the attacker.
+     * 
+     * @return the sum of its dice
+     */
+    public int attackerRoll() {
+        return attackerDice.stream().mapToInt(Integer::intValue).sum();
+    }
+
+    /**
+     * Gets the total roll of the defender.
+     * 
+     * @return the sum of its dice
+     */
+    public int defenderRoll() {
+        return defenderDice.stream().mapToInt(Integer::intValue).sum();
     }
 }

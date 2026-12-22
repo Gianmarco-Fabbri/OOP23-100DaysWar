@@ -43,14 +43,8 @@ public class GameControllerImpl implements GameController {
                         if (defender instanceof Soldier) {
                             final BattleSoldierSoldierImpl battle = new BattleSoldierSoldierImpl();
                             battle.startFight(soldier, (Soldier) defender);
-                            final boolean won = battle.getLastAttackerRoll() > battle.getLastDefenderRoll();
                             mainController.getEventBus().publish(
-                                new BattleResultEvent(
-                                    BattleResultEvent.BattleType.SOLDIER_VS_SOLDIER,
-                                    battle.getLastAttackerRoll(),
-                                    battle.getLastDefenderRoll(),
-                                    won,
-                                    0, 0));
+                                new BattleResultEvent(battle.getLastAttackerDice(), battle.getLastDefenderDice()));
                         } else {
                             soldier.performAttack(defender);
                         }

@@ -1,10 +1,13 @@
 package it.unibo.the100dayswar.model.turn.api;
 
 import java.io.Serializable;
+import java.util.function.BiConsumer;
 
 import it.unibo.the100dayswar.commons.patterns.Observer;
 import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.model.player.api.Player;
+import it.unibo.the100dayswar.model.soldier.api.Soldier;
+import it.unibo.the100dayswar.model.tower.api.Tower;
 import it.unibo.the100dayswar.model.unit.api.Unit;
 
 /**
@@ -71,9 +74,9 @@ public interface GameTurnManager extends Observer<Pair<Player, Unit>>, Serializa
      */
     void setUpdateCallback(Runnable callback);
     /**
-     * Set the tower shot callback.
+     * Set the tower shot callback, which receives the tower and the soldier that has just been hit.
      *
      * @param callback the callback
      */
-    void setTowerShotCallback(java.util.function.Consumer<Pair<Integer, Integer>> callback);
+    void setTowerShotCallback(BiConsumer<Tower, Soldier> callback);
 }

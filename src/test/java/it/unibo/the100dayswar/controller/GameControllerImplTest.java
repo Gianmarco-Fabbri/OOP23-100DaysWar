@@ -8,6 +8,8 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import io.reactivex.rxjava3.observers.TestObserver;
+import it.unibo.the100dayswar.controller.events.BattleResultEvent;
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
 import it.unibo.the100dayswar.controller.maincontroller.impl.MainControllerImpl;
 import it.unibo.the100dayswar.model.cell.api.Cell;
@@ -79,6 +81,26 @@ class GameControllerImplTest {
         attackFromSelectedCell();
         verifyNotDamaged(attacker);
         verifyNotDamaged(defender);
+    }
+
+    /**
+     * Test that the views receive the dice of both the soldiers.
+     */
+    @Test
+    void testBattleResult() {
+        final Soldier attacker = placeSoldier(human, attackerCell);
+        final Soldier defender = placeSoldier(bot, defenderCell);
+        attacker.upgrade();
+        final TestObserver<BattleResultEvent> subscriber = mainController.getEventBus().on(BattleResultEvent.class).test();
+        attackFromSelectedCell();
+        subscriber.assertValueCount(1);
+        final BattleResultEvent result = subscriber.values().get(0);
+        assertEquals(2, result.attackerDice().size(), "The attacker should roll a die for each level.");
+        assertEquals(1, result.defenderDice().size(), "The defender should roll a die for each level.");
+        assertEquals(result.attackerRoll() > result.defenderRoll(), attacker.currentHealth() > 0,
+                "The attacker should survive only if its roll is the highest.");
+        assertEquals(result.defenderRoll() > result.attackerRoll(), defender.currentHealth() > 0,
+                "The defender should survive only if its roll is the highest.");
     }
 
     /**

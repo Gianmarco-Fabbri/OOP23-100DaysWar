@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -83,6 +84,25 @@ class ModelImplTest {
         assertEquals(List.of(1.0, 0.0), game.getGameStatistics().getCellsPercentage().getSecond(),
                 "Only the cell of the tower should be owned.");
         assertEquals(game.getHumanPlayer(), game.getWinner(), "The player with the most cells should win.");
+    }
+
+    /**
+     * Test that a cell crossed by the soldiers of both the players belongs only to the last one.
+     */
+    @Test
+    void testCellsOfThePlayers() {
+        final Cell cell = findCell(c -> c.isFree() && !c.isSpawn() && findStartCell(c).isPresent()).orElseThrow();
+        final Cell startCell = findStartCell(cell).orElseThrow();
+        for (final Player player : List.of(game.getHumanPlayer(), game.getBotPlayer())) {
+            final Soldier soldier = new SoldierImpl(player);
+            soldier.move(startCell);
+            game.moveSoldier(new Pair<>(soldier, cell));
+            assertEquals(List.of(player), game.getPlayersCells().entrySet().stream()
+                    .filter(entry -> entry.getValue().contains(cell))
+                    .map(Map.Entry::getKey)
+                    .toList(), "Only the last player should own the cell.");
+            game.moveSoldier(new Pair<>(soldier, startCell));
+        }
     }
 
     /**

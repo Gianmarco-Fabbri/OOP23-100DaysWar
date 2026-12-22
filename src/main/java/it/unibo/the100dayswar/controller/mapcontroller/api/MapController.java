@@ -65,6 +65,20 @@ public interface MapController {
     List<Cell> getAdjacentCells(Cell cell);
 
     /**
+     * Gets the cells to which the selected soldier can move.
+     *
+     * @return a list of cells, empty if no soldier of the human player is selected
+     */
+    List<Cell> getReachableCells();
+
+    /**
+     * Gets the cells with the enemies that the selected soldier can attack.
+     *
+     * @return a list of cells, empty if no soldier of the human player is selected
+     */
+    List<Cell> getAttackableCells();
+
+    /**
      * Clears the currently selected cell.
      */
     void clearSelectedCell();

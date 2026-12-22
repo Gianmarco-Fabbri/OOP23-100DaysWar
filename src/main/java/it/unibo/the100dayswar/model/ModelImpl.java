@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.function.BiConsumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
@@ -33,6 +35,7 @@ import it.unibo.the100dayswar.model.savedata.impl.GameSaverImpl;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.statistic.api.GameStatistics;
 import it.unibo.the100dayswar.model.statistic.impl.GameStatisticsImpl;
+import it.unibo.the100dayswar.model.tower.api.Tower;
 import it.unibo.the100dayswar.model.tower.api.TowerType;
 import it.unibo.the100dayswar.model.unit.api.Unit;
 import it.unibo.the100dayswar.model.unit.api.UnitFactory;
@@ -334,6 +337,14 @@ public class ModelImpl implements Model {
      * {@inheritDoc}
      */
     @Override
+    public Map<Player, Set<Cell>> getPlayersCells() {
+        return mapManager.getPlayersCells();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public GameStatistics getGameStatistics() {
         return gameStatistics;
     }
@@ -377,6 +388,14 @@ public class ModelImpl implements Model {
      * {@inheritDoc}
      */
     @Override
+    public int getMaxDay() {
+        return MAX_DAY;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void setUpdateCallback(final Runnable callback) {
         if (this.turnManager != null) {
             this.turnManager.setUpdateCallback(callback);
@@ -384,7 +403,7 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public final void setTowerShotCallback(final java.util.function.Consumer<Pair<Integer, Integer>> callback) {
+    public final void setTowerShotCallback(final BiConsumer<Tower, Soldier> callback) {
         ((GameTurnManagerImpl) this.turnManager).setTowerShotCallback(callback);
     }
 }

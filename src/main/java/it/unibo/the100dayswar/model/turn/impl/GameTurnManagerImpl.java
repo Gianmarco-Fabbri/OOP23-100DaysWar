@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.function.BiConsumer;
 
 import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.model.bot.api.BotPlayer;
@@ -35,7 +36,7 @@ public class GameTurnManagerImpl implements GameTurnManager {
     private transient Timer timer;
     private transient Runnable updateCallback;
     private transient GameMap gameMap;
-    private transient java.util.function.Consumer<Pair<Integer, Integer>> towerShotCallback;
+    private transient BiConsumer<Tower, Soldier> towerShotCallback;
 
     /**
      * Constructor of GameTurnManagerImpl.
@@ -185,7 +186,7 @@ public class GameTurnManagerImpl implements GameTurnManager {
         for (final Tower t : attacker.getTowers()) {
             for (final Soldier s : defender.getSoldiers()) {
                 if (BattleFactory.createBattle(t, s, gameMap).startFight(t, s) && this.towerShotCallback != null) {
-                    this.towerShotCallback.accept(new Pair<>(t.getDamage(), s.currentHealth()));
+                    this.towerShotCallback.accept(t, s);
                 }
             }
         }
@@ -223,7 +224,7 @@ public class GameTurnManagerImpl implements GameTurnManager {
      * {@inheritDoc}
      */
     @Override
-    public void setTowerShotCallback(final java.util.function.Consumer<Pair<Integer, Integer>> callback) {
+    public void setTowerShotCallback(final BiConsumer<Tower, Soldier> callback) {
         this.towerShotCallback = callback;
     }
 }

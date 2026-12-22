@@ -1,13 +1,19 @@
 package it.unibo.the100dayswar.model;
 
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
 import java.util.stream.Stream;
+
 import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.model.bot.api.BotPlayer;
 import it.unibo.the100dayswar.model.cell.api.Cell;
 import it.unibo.the100dayswar.model.map.api.GameMap;
 import it.unibo.the100dayswar.model.player.api.HumanPlayer;
 import it.unibo.the100dayswar.model.player.api.Player;
+import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.statistic.api.GameStatistics;
+import it.unibo.the100dayswar.model.tower.api.Tower;
 import it.unibo.the100dayswar.model.tower.api.TowerType;
 import it.unibo.the100dayswar.model.unit.api.Unit;
 
@@ -97,6 +103,13 @@ public interface Model {
     Stream<Cell> getMapStream();
 
     /**
+     * Gets the cells conquered by each player.
+     * 
+     * @return the cells of the players
+     */
+    Map<Player, Set<Cell>> getPlayersCells();
+
+    /**
      * Gets the GameStatistics.
      * 
      * @return the GameStatistics
@@ -172,15 +185,22 @@ public interface Model {
     int getGameDay();
 
     /**
+     * Gets the day on which the game ends, if nobody has won before.
+     * 
+     * @return the last game day
+     */
+    int getMaxDay();
+
+    /**
      * Set the update callback.
      *
      * @param callback the callback
      */
     void setUpdateCallback(Runnable callback);
     /**
-     * Set the tower shot callback.
+     * Set the tower shot callback, which receives the tower and the soldier that has just been hit.
      *
      * @param callback the callback
      */
-    void setTowerShotCallback(java.util.function.Consumer<Pair<Integer, Integer>> callback);
+    void setTowerShotCallback(BiConsumer<Tower, Soldier> callback);
 }

@@ -6,7 +6,7 @@ import javax.swing.SwingUtilities;
 
 import it.unibo.the100dayswar.controller.events.EventBus;
 import it.unibo.the100dayswar.controller.events.GameUpdateEvent;
-import it.unibo.the100dayswar.controller.events.BattleResultEvent;
+import it.unibo.the100dayswar.controller.events.TowerShotEvent;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import it.unibo.the100dayswar.controller.gamecontroller.api.GameController;
@@ -22,6 +22,9 @@ import it.unibo.the100dayswar.controller.statisticscontoller.api.StatisticContro
 import it.unibo.the100dayswar.controller.statisticscontoller.impl.StatisticControllerImpl;
 import it.unibo.the100dayswar.model.Model;
 import it.unibo.the100dayswar.model.ModelImpl;
+import it.unibo.the100dayswar.model.player.api.HumanPlayer;
+import it.unibo.the100dayswar.model.soldier.api.Soldier;
+import it.unibo.the100dayswar.model.tower.api.Tower;
 import it.unibo.the100dayswar.view.startmenu.StartMenuView;
 
 
@@ -161,7 +164,8 @@ public class MainControllerImpl implements MainController {
         }
         this.model = game;
         // The views of the previous game are still subscribed to its bus
-        this.eventBus = new EventBus();
+        final EventBus gameBus = new EventBus();
+        this.eventBus = gameBus;
         this.model.setUpdateCallback(() -> {
             SwingUtilities.invokeLater(() -> {
                 this.model.getGameStatistics().updateAllStatistics();
@@ -169,13 +173,28 @@ public class MainControllerImpl implements MainController {
                 this.gameController.checkGameOver();
             });
         });
-        this.model.setTowerShotCallback(data -> {
-            SwingUtilities.invokeLater(() -> {
-                this.eventBus.publish(new BattleResultEvent(
-                    BattleResultEvent.BattleType.TOWER_VS_SOLDIER,
-                    0, 0, true, data.getFirst(), data.getSecond()
-                ));
-            });
+        this.model.setTowerShotCallback((tower, soldier) -> {
+            // The data must be read now, because the game goes on before the event is published
+            final TowerShotEvent shot = createTowerShotEvent(tower, soldier);
+            SwingUtilities.invokeLater(() -> gameBus.publish(shot));
         });
+    }
+
+    /**
+     * Creates the event of a shot.
+     *
+     * @param tower the tower that shot
+     * @param soldier the soldier that has been hit
+     * @return the event with the current data of the units
+     */
+    private TowerShotEvent createTowerShotEvent(final Tower tower, final Soldier soldier) {
+        return new TowerShotEvent(
+            soldier,
+            soldier.getOwner() instanceof HumanPlayer,
+            tower.getPosition().getPosition(),
+            soldier.getPosition().getPosition(),
+            tower.getDamage(),
+            Math.max(0, soldier.currentHealth())
+        );
     }
 }
