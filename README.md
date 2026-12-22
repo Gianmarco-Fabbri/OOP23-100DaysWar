@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/Gianmarco-Fabbri/OOP23-100DaysWar/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Gianmarco-Fabbri/OOP23-100DaysWar?style=for-the-badge&color=blue" alt="License"></a>
-  <a href="https://github.com/Gianmarco-Fabbri/OOP23-100DaysWar/actions/workflows/ci.yml"><img src="https://github.com/Gianmarco-Fabbri/OOP23-100DaysWar/actions/workflows/ci.yml/badge.svg" alt="Build and tests"></a>
+  <a href="https://github.com/Gianmarco-Fabbri/OOP23-100DaysWar/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Gianmarco-Fabbri/OOP23-100DaysWar/ci.yml?branch=main&style=for-the-badge&label=build%20and%20test" alt="Build and test"></a>
   <img src="https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21">
 </p>
 
