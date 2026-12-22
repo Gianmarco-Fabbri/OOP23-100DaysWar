@@ -1,12 +1,17 @@
 package it.unibo.the100dayswar.controller.shopcontroller.impl;
 
+import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
+import it.unibo.the100dayswar.commons.utilities.api.Position;
 import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.controller.shopcontroller.api.ShopController;
+import it.unibo.the100dayswar.controller.shopcontroller.api.ShopStatus;
 import it.unibo.the100dayswar.model.cell.api.Cell;
+import it.unibo.the100dayswar.model.player.api.Player;
+import it.unibo.the100dayswar.model.soldier.api.Soldier;
 import it.unibo.the100dayswar.model.tower.api.TowerType;
 import it.unibo.the100dayswar.model.unit.api.Unit;
 
@@ -96,5 +101,87 @@ public class ShopControllerImpl implements ShopController {
         } catch (IllegalStateException | IllegalArgumentException e) {
             LOGGER.log(Level.INFO, "Unable to upgrade unit: " + e.getMessage());
         }
+    }
+
+    /** 
+     * {@inheritDoc}
+     */
+    @Override
+    public ShopStatus getSoldierStatus() {
+        if (!canAfford(Soldier.DEFAULT_COST)) {
+            return ShopStatus.NOT_ENOUGH_COINS;
+        }
+        final Position spawn = getPlayer().getSpawnPoint().getPosition();
+        return isFree(spawn) ? ShopStatus.AVAILABLE : ShopStatus.SPAWN_OCCUPIED;
+    }
+
+    /** 
+     * {@inheritDoc}
+     */
+    @Override
+    public ShopStatus getTowerStatus(final TowerType type) {
+        if (!canAfford(type.getPrice())) {
+            return ShopStatus.NOT_ENOUGH_COINS;
+        }
+        final Cell cell = mainController.getMapController().getSelectedCell().getSecond();
+        if (cell == null) {
+            return ShopStatus.CELL_NOT_SELECTED;
+        }
+        return isFree(cell.getPosition()) ? ShopStatus.AVAILABLE : ShopStatus.CELL_NOT_FREE;
+    }
+
+    /** 
+     * {@inheritDoc}
+     */
+    @Override
+    public ShopStatus getUpgradeStatus() {
+        final Unit unit = mainController.getMapController().getSelectedCell().getFirst();
+        if (unit == null || !getPlayer().getUnits().contains(unit)) {
+            return ShopStatus.UNIT_NOT_SELECTED;
+        } else if (!unit.canUpgrade()) {
+            return ShopStatus.MAX_LEVEL;
+        }
+        return canAfford(unit.getUpgradeCost()) ? ShopStatus.AVAILABLE : ShopStatus.NOT_ENOUGH_COINS;
+    }
+
+    /** 
+     * {@inheritDoc}
+     */
+    @Override
+    public Optional<Integer> getUpgradePrice() {
+        return switch (getUpgradeStatus()) {
+            case AVAILABLE, NOT_ENOUGH_COINS ->
+                Optional.of(mainController.getMapController().getSelectedCell().getFirst().getUpgradeCost());
+            default -> Optional.empty();
+        };
+    }
+
+    /**
+     * Returns the player that uses the shop.
+     *
+     * @return the human player
+     */
+    private Player getPlayer() {
+        return mainController.getGameInstance().getHumanPlayer();
+    }
+
+    /**
+     * Checks if the player has enough coins.
+     *
+     * @param price the price to pay
+     * @return true if the player can pay it
+     */
+    private boolean canAfford(final int price) {
+        return getPlayer().getBankAccount().getBalance() >= price;
+    }
+
+    /**
+     * Checks if a unit can be placed on a cell of the map.
+     *
+     * @param position the position of the cell
+     * @return true if the cell is free
+     */
+    private boolean isFree(final Position position) {
+        return mainController.getMapController().getMap().getCell(position).isFree();
     }
 }
