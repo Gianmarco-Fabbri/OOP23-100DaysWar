@@ -7,6 +7,8 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Window;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -56,9 +58,10 @@ public class PauseMenu extends JDialog {
     }
 
     /**
-     * Initialize the window.
+     * Pause the game and initialize the window.
      */
     public void initialize() {
+        mainController.getGameInstance().pauseGame();
         SwingUtilities.invokeLater(() -> {
             buildUI();
             postInitialization();
@@ -111,6 +114,12 @@ public class PauseMenu extends JDialog {
         setResizable(false);
         setLocationRelativeTo(getParent());
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(final WindowEvent e) {
+                resumeGame();
+            }
+        });
         setVisible(true);
     }
 
@@ -135,6 +144,7 @@ public class PauseMenu extends JDialog {
      * Reasume the game.
      */
     private void resumeGame() {
+        mainController.getGameInstance().resumeGame();
         dispose();
     }
 
