@@ -16,7 +16,7 @@
 
 # `test`
 
-The training ground. More than 100 automated tests check the rules, the bot, the saved matches and the orders of the player, without opening a window.
+The training ground. About 150 automated tests check the rules, the bot, the saved matches, the orders of the player and what the screens show, without opening a window.
 
 ## <img src="../../docs/images/icons/play.svg" alt="" width="32" align="absmiddle"> How to run them
 
@@ -33,18 +33,19 @@ The training ground. More than 100 automated tests check the rules, the bot, the
 
 The full report is written in `build/reports/tests/test/index.html`.
 
-The tests use their own home folder, `build/test-home`, so they never touch a match you have really saved.
+The tests use their own home folder, `build/test-home`, so they never touch a match you have really saved. The screens are drawn in memory, so the tests also run on a computer without a display.
 
 ## <img src="../../docs/images/icons/test.svg" alt="" width="32" align="absmiddle"> What is covered
 
 | Area | Test classes | What they check |
 |:--|:--|:--|
-| [Controllers](../main/java/it/unibo/the100dayswar/controller/README.md) | [GameControllerImplTest](java/it/unibo/the100dayswar/controller/GameControllerImplTest.java), [MovementControllerImplTest](java/it/unibo/the100dayswar/controller/MovementControllerImplTest.java), [ShopControllerImplTest](java/it/unibo/the100dayswar/controller/ShopControllerImplTest.java), [MainControllerImplTest](java/it/unibo/the100dayswar/controller/MainControllerImplTest.java) | You command only your units, a failed order does not end the turn, two matches do not share events |
+| [Controllers](../main/java/it/unibo/the100dayswar/controller/README.md) | [GameControllerImplTest](java/it/unibo/the100dayswar/controller/GameControllerImplTest.java), [MovementControllerImplTest](java/it/unibo/the100dayswar/controller/MovementControllerImplTest.java), [ShopControllerImplTest](java/it/unibo/the100dayswar/controller/ShopControllerImplTest.java), [MapControllerImplTest](java/it/unibo/the100dayswar/controller/MapControllerImplTest.java), [MainControllerImplTest](java/it/unibo/the100dayswar/controller/MainControllerImplTest.java) | You command only your units, a failed order does not end the turn, the shop explains what is missing, two matches do not share events |
+| [View](../main/java/it/unibo/the100dayswar/view/README.md) | [ScreensTest](java/it/unibo/the100dayswar/view/ScreensTest.java), [ScreenPaneTest](java/it/unibo/the100dayswar/view/window/ScreenPaneTest.java), [MapViewTest](java/it/unibo/the100dayswar/view/map/MapViewTest.java), [MapSceneTest](java/it/unibo/the100dayswar/view/map/MapSceneTest.java), [NoticeViewTest](java/it/unibo/the100dayswar/view/notice/NoticeViewTest.java), [PixelPicturesTest](java/it/unibo/the100dayswar/view/style/PixelPicturesTest.java) | Every button does what it says, a click reaches the right cell, animations end, no picture is missing |
 | [Model](../main/java/it/unibo/the100dayswar/model/README.md) | [ModelImplTest](java/it/unibo/the100dayswar/model/ModelImplTest.java), [ModelImplLoadTest](java/it/unibo/the100dayswar/model/ModelImplLoadTest.java) | Purchases, bonus cells and territory; a loaded match goes on as if it had never stopped |
 | [Map](../main/java/it/unibo/the100dayswar/model/map/README.md) | [GameMapTest](java/it/unibo/the100dayswar/model/map/GameMapTest.java), [MapMangerTest](java/it/unibo/the100dayswar/model/map/MapMangerTest.java), [CellTest](java/it/unibo/the100dayswar/model/cell/CellTest.java), [BonusCellTest](java/it/unibo/the100dayswar/model/cell/BonusCellTest.java) | There is always a way between the spawns, cells have one owner, bonus cells pay once |
 | [Soldiers](../main/java/it/unibo/the100dayswar/model/soldier/README.md) | [SoldierTest](java/it/unibo/the100dayswar/model/soldier/SoldierTest.java) | Health, upgrades and attacks |
 | [Towers](../main/java/it/unibo/the100dayswar/model/tower/README.md) | [BasicTowerTest](java/it/unibo/the100dayswar/model/tower/BasicTowerTest.java), [AdvancedTowerTest](java/it/unibo/the100dayswar/model/tower/AdvancedTowerTest.java), [TowerFactoryTest](java/it/unibo/the100dayswar/model/tower/TowerFactoryTest.java) | Prices, health, damage and maximum level |
-| [Combat](../main/java/it/unibo/the100dayswar/model/fight/README.md) | [BattleCommandTest](java/it/unibo/the100dayswar/model/fight/BattleCommandTest.java), [DiceTest](java/it/unibo/the100dayswar/model/dice/DiceTest.java) | The three kinds of battle, and an honest die |
+| [Combat](../main/java/it/unibo/the100dayswar/model/fight/README.md) | [BattleCommandTest](java/it/unibo/the100dayswar/model/fight/BattleCommandTest.java), [BattleSoldierSoldierTest](java/it/unibo/the100dayswar/model/fight/BattleSoldierSoldierTest.java), [DiceTest](java/it/unibo/the100dayswar/model/dice/DiceTest.java) | The three kinds of battle, and an honest die |
 | [Turns](../main/java/it/unibo/the100dayswar/model/turn/README.md) | [GameTurnManagerTest](java/it/unibo/the100dayswar/model/turn/GameTurnManagerTest.java), [GameDayImplTest](java/it/unibo/the100dayswar/model/turn/GameDayImplTest.java) | Days, turns and daily coins |
 | [Bot](../main/java/it/unibo/the100dayswar/model/bot/README.md) | [BotTest](java/it/unibo/the100dayswar/model/bot/BotTest.java), [BfsPathFinderTest](java/it/unibo/the100dayswar/model/pathfinder/BfsPathFinderTest.java) | The bot never closes its own road, and always takes the shortest one |
 | [Economy](../main/java/it/unibo/the100dayswar/model/player/README.md) | [PlayerTest](java/it/unibo/the100dayswar/model/player/PlayerTest.java) | Coins, purchases and upgrades |

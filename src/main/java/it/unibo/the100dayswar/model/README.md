@@ -89,6 +89,7 @@ classDiagram
     class Combatant {
         <<interface>>
         +currentHealth()
+        +maxHealth()
         +takeDamage(int)
         +performAttack(Combatant)
     }

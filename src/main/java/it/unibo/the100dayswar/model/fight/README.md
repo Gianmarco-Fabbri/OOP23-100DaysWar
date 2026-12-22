@@ -63,21 +63,21 @@ The turn manager gives the factory the map too, so that the towers can check the
 
 A battle only changes the health of the units. A unit with no health left is removed by the [map manager](../map/README.md), which is listening to it.
 
-The Attack button and the message with the result belong to the [controller](../../controller/README.md) and to the [view](../../view/README.md).
+The ATTACK button and the strip that rolls the dice belong to the [controller](../../controller/README.md) and to the [view](../../view/README.md).
 
 ## <img src="../../../../../../../../docs/images/icons/source.svg" alt="" width="32" align="absmiddle"> Classes
 
 | Class | Role |
 |:--|:--|
 | [Battle](api/Battle.java) | A battle between two units |
-| [BattleSoldierSoldier](api/BattleSoldierSoldier.java) → [BattleSoldierSoldierImpl](impl/BattleSoldierSoldierImpl.java) | Rolls the dice and remembers the two totals |
+| [BattleSoldierSoldier](api/BattleSoldierSoldier.java) → [BattleSoldierSoldierImpl](impl/BattleSoldierSoldierImpl.java) | Rolls the dice and remembers every face and the two totals |
 | [BattleSoldierTower](api/BattleSoldierTower.java) → [BattleSoldierTowerImpl](impl/BattleSoldierTowerImpl.java) | Damages the tower, if the soldier is next to it |
 | [BattleTowerSoldier](api/BattleTowerSoldier.java) → [BattleTowerSoldierImpl](impl/BattleTowerSoldierImpl.java) | Checks distance and line of sight, then damages the soldier |
 | [BattleCommand](api/BattleCommand.java) → [GenericBattleCommand](impl/GenericBattleCommand.java) | Starts a battle |
 | [BattleFactory](impl/BattleFactory.java) | Chooses the kind of battle |
 | [Dice](../dice/api/Dice.java) → [DiceImpl](../dice/impl/DiceImpl.java) | A die with six faces |
 
-Covered by [BattleCommandTest](../../../../../../../test/java/it/unibo/the100dayswar/model/fight/BattleCommandTest.java), [DiceTest](../../../../../../../test/java/it/unibo/the100dayswar/model/dice/DiceTest.java) and [GameControllerImplTest](../../../../../../../test/java/it/unibo/the100dayswar/controller/GameControllerImplTest.java).
+Covered by [BattleCommandTest](../../../../../../../test/java/it/unibo/the100dayswar/model/fight/BattleCommandTest.java), [BattleSoldierSoldierTest](../../../../../../../test/java/it/unibo/the100dayswar/model/fight/BattleSoldierSoldierTest.java), [DiceTest](../../../../../../../test/java/it/unibo/the100dayswar/model/dice/DiceTest.java) and [GameControllerImplTest](../../../../../../../test/java/it/unibo/the100dayswar/controller/GameControllerImplTest.java).
 
 > **To change the numbers:** the faces of the die are in [DiceImpl](../dice/impl/DiceImpl.java), the damage of the soldiers in [BattleSoldierTowerImpl](impl/BattleSoldierTowerImpl.java), the range of the towers in [BattleTowerSoldierImpl](impl/BattleTowerSoldierImpl.java).
 

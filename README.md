@@ -29,7 +29,7 @@
 **100 Days War** is a single-player strategy game: you and a bot fight over a map that changes in every match. Buy soldiers, build towers, conquer cells and roll the dice when two armies meet. You have **100 days**, and each of them lasts four seconds.
 
 <p align="center">
-  <img src="docs/images/gameplay.gif" alt="A real match: the player buys units, conquers cells, wins two fights and reaches the enemy spawn" width="100%">
+  <img src="docs/images/gameplay.gif" alt="A real match: the player buys units, conquers cells, finds two bonuses, wins three fights and reaches the enemy spawn" width="100%">
 </p>
 
 > **University Project** — Developed as part of the *Object-Oriented Programming* course (A.Y. 2023/2024) at the [University of Bologna](https://www.unibo.it/).
@@ -58,7 +58,7 @@ Every important folder has its own README. Press a button to enter; the same but
     </tr>
     <tr>
       <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/view/README.md"><img src="docs/images/buttons/view.svg" alt="View" width="160"></a></td>
-      <td>All the windows of the game, with screenshots</td>
+      <td>Every screen of the game, with screenshots</td>
     </tr>
     <tr>
       <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/commons/README.md"><img src="docs/images/buttons/commons.svg" alt="Commons" width="160"></a></td>
@@ -113,15 +113,15 @@ Every important folder has its own README. Press a button to enter; the same but
 ## <img src="docs/images/icons/play.svg" alt="" width="32" align="absmiddle"> How to play
 
 1. **Enter the war.** Press START and choose a name of up to 8 characters, or press RESUME to continue the match you saved.
-2. **Buy a soldier.** It costs 100 of your 250 coins and appears on your spawn, the house on the right side of the map.
-3. **March.** Select a soldier and move it with the arrows, one cell at a time. Every cell it enters becomes yours.
+2. **Buy a soldier.** It costs 100 of your 250 coins and appears on your spawn, the house with the orange roof on the right side of the map.
+3. **March.** Select a soldier and move it with the arrows, one cell at a time: the dashed squares show where it can go. Every cell it enters becomes yours.
 4. **Build towers.** Select a free cell and buy a tower: it fires by itself at the enemies within two cells.
 5. **Upgrade.** Soldiers and towers can grow up to level 3.
-6. **Attack.** Select a soldier next to an enemy and press Attack. Between two soldiers the dice decide: one die for each level, the highest total wins and a draw eliminates both.
+6. **Attack.** Select a soldier next to an enemy, marked by red corners, and press ATTACK. Between two soldiers the dice decide: one die for each level, the highest total wins and a draw eliminates both.
 7. **Mind the clock.** Every day brings 50 coins to both sides. If you do nothing for four days, your turn passes.
 8. **Win.** Take a soldier to the enemy spawn, or own more cells than the bot on day 100.
 
-The complete rules are always one click away, in the game itself.
+A grey button cannot be used: leave the pointer on it and it tells you why. The complete rules are always one click away, in the game itself.
 
 ## <img src="docs/images/icons/star.svg" alt="" width="32" align="absmiddle"> Features
 
@@ -140,6 +140,11 @@ The complete rules are always one click away, in the game itself.
       <td align="center" width="60"><img src="docs/images/icons/map.svg" alt="" width="32"></td>
       <td><b>Procedural map</b></td>
       <td>A new 10 × 10 grid for every match, always with a way between the two spawns</td>
+    </tr>
+    <tr>
+      <td align="center" width="60"><img src="docs/images/icons/brush.svg" alt="" width="32"></td>
+      <td><b>Living map</b></td>
+      <td>Territories, health and levels drawn on the map, with units that walk and towers that fire</td>
     </tr>
     <tr>
       <td align="center" width="60"><img src="docs/images/icons/bot.svg" alt="" width="32"></td>

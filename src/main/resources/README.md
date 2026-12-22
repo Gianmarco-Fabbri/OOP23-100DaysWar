@@ -24,13 +24,13 @@ The chest of the project: the pictures, the font and the rules loaded by the gam
 |:--|:--|:--|
 | [`units/soldier`](units/soldier) | Soldiers of the player and of the bot, one picture for each level | [MapControllerImpl](../java/it/unibo/the100dayswar/controller/mapcontroller/impl/MapControllerImpl.java) |
 | [`units/towers`](units/towers) | Basic and advanced towers of the player and of the bot, one picture for each level | [MapControllerImpl](../java/it/unibo/the100dayswar/controller/mapcontroller/impl/MapControllerImpl.java) |
-| [`map`](map) | The grass, the spawn and the obstacle | [MapView](../java/it/unibo/the100dayswar/view/map/MapView.java), [MapControllerImpl](../java/it/unibo/the100dayswar/controller/mapcontroller/impl/MapControllerImpl.java) |
-| [`startmenu`](startmenu) | Backgrounds of the first windows, the wooden button and the logo | [StartMenuView](../java/it/unibo/the100dayswar/view/startmenu/StartMenuView.java), [NameWindow](../java/it/unibo/the100dayswar/view/startmenu/NameWindow.java), [ExitWindow](../java/it/unibo/the100dayswar/view/quit/ExitWindow.java) |
-| [`gameview`](gameview), [`statistic`](statistic), [`joystick`](joystick) | Backgrounds of the game window and of its panels | [GameView](../java/it/unibo/the100dayswar/view/gameview/GameView.java), [StatisticsView](../java/it/unibo/the100dayswar/view/statistics/StatisticsView.java), [JoystickView](../java/it/unibo/the100dayswar/view/joystick/JoystickView.java) |
+| [`map`](map) | The grass, the spawns of the two players and the obstacle | [GroundPainter](../java/it/unibo/the100dayswar/view/map/GroundPainter.java), [Terrain](../java/it/unibo/the100dayswar/view/map/Terrain.java) |
+| [`icons`](icons) | The small icons of panels and buttons, the faces of the dice, the sword used as pointer and the icon of the window | [PixelPictures](../java/it/unibo/the100dayswar/view/style/PixelPictures.java), [MapView](../java/it/unibo/the100dayswar/view/map/MapView.java), [GameWindow](../java/it/unibo/the100dayswar/view/window/GameWindow.java) |
+| [`startmenu`](startmenu) | The logo and the castle of the start menu, the knight, the stone wall behind the match and the landscape behind the last question | [StartMenuView](../java/it/unibo/the100dayswar/view/startmenu/StartMenuView.java), [NameWindow](../java/it/unibo/the100dayswar/view/startmenu/NameWindow.java), [GameView](../java/it/unibo/the100dayswar/view/gameview/GameView.java), [ExitWindow](../java/it/unibo/the100dayswar/view/quit/ExitWindow.java) |
 | [`pausemenu`](pausemenu), [`gameover`](gameover) | Backgrounds of the pause and of the end of the match | [PauseMenu](../java/it/unibo/the100dayswar/view/pausemenu/PauseMenu.java), [GameWinView](../java/it/unibo/the100dayswar/view/gameover/GameWinView.java), [GameLoseView](../java/it/unibo/the100dayswar/view/gameover/GameLoseView.java) |
 | [`rules`](rules) | The text of the rules and its background | [RulesViewer](../java/it/unibo/the100dayswar/view/rules/RulesViewer.java) |
 | [`fonts`](fonts) | [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), released under the SIL Open Font License | [LoadPixelFont](../java/it/unibo/the100dayswar/commons/utilities/impl/LoadPixelFont.java) |
-| [`dice`](dice) | An animation of the dice, not used by the game at the moment | — |
+| [`dice`](dice), [`gameview`](gameview), [`joystick`](joystick), [`statistic`](statistic) | Pictures of earlier versions, not used by the game at the moment | — |
 
 ## <img src="../../../docs/images/icons/soldier.svg" alt="" width="32" align="absmiddle"> The army
 
@@ -92,9 +92,10 @@ The chest of the project: the pictures, the font and the rules loaded by the gam
 
 ## <img src="../../../docs/images/icons/brush.svg" alt="" width="32" align="absmiddle"> How to change something
 
-- **A picture.** Replace the file and keep its name and format. The pictures of the units are square PNG files of 500 × 500 pixels with a transparent background, drawn in cells of 50 pixels.
+- **A picture.** Replace the file and keep its name and format. The pictures of the units are square PNG files of 500 × 500 pixels with a transparent background; the game reduces them to the size of the cells, which depends on the window.
+- **An icon.** The icons are PNG files of 16 × 16 pixels with a transparent background, usually shown at twice their size. Only the pointer and the icon of the window are larger.
 - **A new level.** The name of the picture is built from the type of the unit and its level, so a unit of level 4 looks for `soldier4.png`, `human_basic4.png` and so on.
-- **The rules.** Edit [`rules/rules.txt`](rules/rules.txt): the window shows the text as it is.
+- **The rules.** Edit [`rules/rules.txt`](rules/rules.txt). A line that starts at the margin is a title; among the others, the ones that start with a number are subtitles and the ones that start with `•` are the elements of a list.
 
 Mind upper and lower case in the names: inside the JAR `Map.png` and `map.png` are two different files.
 

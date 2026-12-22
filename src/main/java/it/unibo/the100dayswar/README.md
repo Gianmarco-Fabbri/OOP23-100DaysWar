@@ -16,7 +16,7 @@
 
 # `the100dayswar`
 
-The root package, `it.unibo.the100dayswar`: all the code of the game lives here. [The100DaysWar](application/The100DaysWar.java) is the entry point: its `main` creates the main controller, which opens the start menu.
+The root package, `it.unibo.the100dayswar`: all the code of the game lives here. [The100DaysWar](application/The100DaysWar.java) is the entry point: its `main` creates the main controller, which opens the window with the start menu.
 
 ## <img src="../../../../../../docs/images/icons/source.svg" alt="" width="32" align="absmiddle"> Packages
 
@@ -25,7 +25,7 @@ The root package, `it.unibo.the100dayswar`: all the code of the game lives here.
 | [`application`](application/The100DaysWar.java) | Starts the game | `controller` |
 | [`model`](model/README.md) | The rules and the state of a match | `commons` |
 | [`controller`](controller/README.md) | Turns clicks into orders for the model and announces what happened | `model`, `view`, `commons` |
-| [`view`](view/README.md) | The Swing windows and panels | `controller`, `model`, `commons` |
+| [`view`](view/README.md) | The window of the game, with its screens and panels | `controller`, `model`, `commons` |
 | [`commons`](commons/README.md) | The observer pattern and a few utilities | — |
 
 The model never imports the view or the controller. This is why a whole match can be played without opening a window, as the [tests](../../../../../test/README.md) do.
@@ -43,13 +43,13 @@ What happens when you press UP with a soldier selected:
 3. **Model.** The [movement command](model/playeraction/impl/MovementUnitCommand.java) checks that the soldier belongs to the player. The [map manager](model/map/impl/MapManagerImpl.java) moves it, gives the cell to its new owner and pays the bonus, if there is one.
 4. **Turn.** The [turn manager](model/turn/impl/GameTurnManagerImpl.java) switches side: the towers of the bot fire, the bot plays, your towers fire.
 5. **Event.** The [main controller](controller/maincontroller/impl/MainControllerImpl.java) updates the statistics and publishes a [GameUpdateEvent](controller/events/GameUpdateEvent.java).
-6. **View.** [Map](view/map/MapView.java) and [statistics](view/statistics/StatisticsView.java) are repainted. If the war is over, the last window opens.
+6. **View.** [Map](view/map/MapView.java) and [statistics](view/statistics/StatisticsView.java) are repainted, and the units walk to their new cells. If the war is over, the last screen appears.
 
 ## <img src="../../../../../../docs/images/icons/puzzle.svg" alt="" width="32" align="absmiddle"> Design patterns
 
 | Pattern | Where | Why |
 |:--|:--|:--|
-| Model-View-Controller | The three main packages | Rules, windows and orders can change independently |
+| Model-View-Controller | The three main packages | Rules, screens and orders can change independently |
 | Observer | [Observable](commons/patterns/Observable.java), [Observer](commons/patterns/Observer.java) | Units tell the map what happens to them, days and bonus cells pay the players |
 | Publish/subscribe | [EventBus](controller/events/EventBus.java) | An event is announced without knowing which views are listening |
 | Builder | [GameMapBuilder](model/map/api/GameMapBuilder.java) | A map is built one step at a time |

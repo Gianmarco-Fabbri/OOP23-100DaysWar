@@ -23,9 +23,9 @@ The officers of the army. They receive the clicks of the [view](../view/README.m
 | Controller | What it does |
 |:--|:--|
 | [MainController](maincontroller/api/MainController.java) → [MainControllerImpl](maincontroller/impl/MainControllerImpl.java) | Creates the other controllers, holds the current match, starts, saves and loads matches |
-| [MapController](mapcontroller/api/MapController.java) → [MapControllerImpl](mapcontroller/impl/MapControllerImpl.java) | Remembers the selected cell and chooses the picture of every cell |
+| [MapController](mapcontroller/api/MapController.java) → [MapControllerImpl](mapcontroller/impl/MapControllerImpl.java) | Remembers the selected cell, describes every cell to the view and knows where the selected soldier can go and whom it can attack |
 | [MovementController](movementcontroller/api/MovementController.java) → [MovementControllerImpl](movementcontroller/impl/MovementControllerImpl.java) | Moves the selected soldier |
-| [ShopController](shopcontroller/api/ShopController.java) → [ShopControllerImpl](shopcontroller/impl/ShopControllerImpl.java) | Buys soldiers and towers, upgrades the selected unit |
+| [ShopController](shopcontroller/api/ShopController.java) → [ShopControllerImpl](shopcontroller/impl/ShopControllerImpl.java) | Buys soldiers and towers, upgrades the selected unit and says why something cannot be bought |
 | [GameController](gamecontroller/api/GameController.java) → [GameControllerImpl](gamecontroller/impl/GameControllerImpl.java) | Attacks, passes the turn, checks whether the war is over |
 | [StatisticController](statisticscontoller/api/StatisticController.java) → [StatisticControllerImpl](statisticscontoller/impl/StatisticControllerImpl.java) | Gives the numbers to the statistics panel |
 
@@ -35,14 +35,14 @@ The view knows only the main controller, and asks it for the others.
 
 | Button | Method | What it needs |
 |:--|:--|:--|
-| UP, DOWN, LEFT, RIGHT | `moveUp()`, `moveDown()`, `moveLeft()`, `moveRight()` | One of your soldiers selected |
-| Buy Soldier | `buySoldier()` | 100 coins and your spawn free |
-| Buy Basic Tower, Buy Advanced Tower | `buyBasicTower()`, `buyAdvancedTower()` | A free cell selected and enough coins |
-| Upgrade Unit | `upgradeUnit()` | One of your units selected and enough coins |
-| Attack | `attack()` | One of your soldiers selected, next to an enemy |
-| Skip Turn | `skip()` | Nothing |
+| The four arrows | `moveUp()`, `moveDown()`, `moveLeft()`, `moveRight()` | One of your soldiers selected |
+| SOLDIER | `buySoldier()` | 100 coins and your spawn free |
+| BASIC TOWER, ADV. TOWER | `buyBasicTower()`, `buyAdvancedTower()` | A free cell selected and enough coins |
+| UPGRADE | `upgradeUnit()` | One of your units selected and enough coins |
+| ATTACK | `attack()` | One of your soldiers selected, next to an enemy |
+| SKIP TURN | `skip()` | Nothing |
 
-An order that cannot be carried out leaves the match as it was, and your turn does not end.
+When something is missing the button is grey, and its tooltip shows the reason, such as the message of the [ShopStatus](shopcontroller/api/ShopStatus.java). An order that cannot be carried out anyway leaves the match as it was, and your turn does not end.
 
 ## <img src="../../../../../../../docs/images/icons/bell.svg" alt="" width="32" align="absmiddle"> The event bus
 
@@ -55,8 +55,10 @@ mainController.getEventBus().on(GameUpdateEvent.class)
 
 | Event | When it is published | Who listens |
 |:--|:--|:--|
-| [GameUpdateEvent](events/GameUpdateEvent.java) | After every button, every turn and every day | [Map](../view/map/MapView.java) and [statistics](../view/statistics/StatisticsView.java) |
-| [BattleResultEvent](events/BattleResultEvent.java) | Two soldiers have fought, or a tower has hit a soldier | [Map](../view/map/MapView.java), which shows the result for three seconds |
+| [GameUpdateEvent](events/GameUpdateEvent.java) | After every click, every turn and every day | [Map](../view/map/MapView.java), [statistics](../view/statistics/StatisticsView.java), [strip of the day](../view/notice/NoticeView.java) and [buttons](../view/joystick/JoystickView.java) |
+| [BattleResultEvent](events/BattleResultEvent.java) | Two soldiers have fought | [Strip of the day](../view/notice/NoticeView.java), which rolls the dice and shows the result for three seconds |
+| [TowerShotEvent](events/TowerShotEvent.java) | A tower has hit a soldier | [Map](../view/map/MapView.java), which shows the shot and the damage |
+| [GameOverEvent](events/GameOverEvent.java) | Somebody has won | [Screen of the match](../view/gameview/GameView.java), which waits for the last move and then shows the end of the war |
 
 This is what happens when a day passes and nobody has touched a button:
 
@@ -66,7 +68,7 @@ sequenceDiagram
     participant Turns as GameTurnManager
     participant Main as MainController
     participant Bus as EventBus
-    participant Views as Map and statistics
+    participant Views
     Timer->>Turns: onDayPassed()
     Turns->>Main: update callback
     Main->>Main: updateAllStatistics()
@@ -75,14 +77,14 @@ sequenceDiagram
     Main->>Main: checkGameOver()
 ```
 
-Every match has its own event bus, so the windows of a finished match no longer react to the new one.
+Every match has its own event bus, so the screens of a finished match no longer react to the new one.
 
 ## <img src="../../../../../../../docs/images/icons/turn.svg" alt="" width="32" align="absmiddle"> Threads
 
 - The days pass on the thread of a timer. The callback goes back to the Swing thread with `invokeLater` before touching the views.
 - Saving and loading run in the background and return a `CompletableFuture<Boolean>`, which says whether everything went well.
 
-Covered by [GameControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/GameControllerImplTest.java), [MainControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/MainControllerImplTest.java), [MovementControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/MovementControllerImplTest.java) and [ShopControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/ShopControllerImplTest.java).
+Covered by [GameControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/GameControllerImplTest.java), [MainControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/MainControllerImplTest.java), [MapControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/MapControllerImplTest.java), [MovementControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/MovementControllerImplTest.java) and [ShopControllerImplTest](../../../../../../test/java/it/unibo/the100dayswar/controller/ShopControllerImplTest.java).
 
 <p align="center">
   <img src="../../../../../../../docs/images/divider.svg" alt="" width="100%">

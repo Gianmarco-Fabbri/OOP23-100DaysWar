@@ -64,7 +64,7 @@ Buying, upgrading, moving and skipping end your turn. In [GameTurnManagerImpl](i
   </tbody>
 </table>
 
-From the first day to the last there are 6 minutes and 36 seconds, without counting the pauses. The pause menu stops the days, and they start again when you go back to the game.
+From the first day to the last there are 6 minutes and 36 seconds, without counting the pauses. The days stop while the pause menu, the rules or the question before leaving are open, and they start again when you go back to the game.
 
 ## <img src="../../../../../../../../docs/images/icons/source.svg" alt="" width="32" align="absmiddle"> Classes
 

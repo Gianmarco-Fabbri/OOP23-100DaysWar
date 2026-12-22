@@ -58,9 +58,14 @@ A soldier can therefore always reach the other side of a new map.
   </thead>
   <tbody>
     <tr>
-      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/spawn.svg" alt="Spawn" width="72"></td>
-      <td><b>Spawn</b></td>
-      <td>The soldiers of a player appear here. Reach the one of your enemy and you win</td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/spawn.svg" alt="Your spawn, with an orange roof" width="72"></td>
+      <td><b>Your spawn</b></td>
+      <td>Your soldiers appear here. If a soldier of the bot reaches it, the war is lost</td>
+    </tr>
+    <tr>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy_spawn.svg" alt="Enemy spawn, with a dark red roof" width="72"></td>
+      <td><b>Enemy spawn</b></td>
+      <td>The soldiers of the bot appear here. Reach it with one of yours and you win</td>
     </tr>
     <tr>
       <td align="center" width="100"><img src="../../../../../../../../docs/images/units/bonus.svg" alt="Bonus cell" width="72"></td>
@@ -79,7 +84,7 @@ Everything else is grass: free to cross, conquer and build on. A cell hosts one 
 
 ## <img src="../../../../../../../../docs/images/icons/flag.svg" alt="" width="32" align="absmiddle"> Territory
 
-A cell belongs to the last player who placed a unit on it, and it stays theirs after the unit has left. The statistics show the percentage of the map owned by each side, and on day 100 the territory decides the winner.
+A cell belongs to the last player who placed a unit on it, and it stays theirs after the unit has left. The map colours the territories, blue for you and red for the bot, and the statistics show how much of the map each side owns. On day 100 the territory decides the winner.
 
 ## <img src="../../../../../../../../docs/images/icons/gear.svg" alt="" width="32" align="absmiddle"> Inside the map manager
 

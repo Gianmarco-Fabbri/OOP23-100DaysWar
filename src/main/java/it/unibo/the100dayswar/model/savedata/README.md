@@ -35,7 +35,7 @@ A match can be stopped and continued later. These three packages write it to a f
 | **File** | `saved_game.ser` in your home folder | The same file |
 | **If it goes wrong** | A message, and the pause menu stays open | A message, and the start menu stays open |
 
-There is one saved match at a time: a new one replaces the previous one.
+There is one saved match at a time: a new one replaces the previous one. The pause menu asks whether to save before leaving: with NO nothing is written, and the match saved before stays where it is. The QUIT button of the match closes the game without saving.
 
 ## <img src="../../../../../../../../docs/images/icons/resources.svg" alt="" width="32" align="absmiddle"> What is inside
 
@@ -49,7 +49,7 @@ There is one saved match at a time: a new one replaces the previous one.
 
 The four parts are saved together because they know each other: the units on the map are the same objects owned by the players, and they have to be the same after loading too.
 
-The work is done in the background with a `CompletableFuture`, so the windows never freeze while the file is written or read.
+The work is done in the background with a `CompletableFuture`, so the game never freezes while the file is written or read.
 
 ## <img src="../../../../../../../../docs/images/icons/source.svg" alt="" width="32" align="absmiddle"> Classes
 
