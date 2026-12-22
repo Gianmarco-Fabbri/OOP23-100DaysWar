@@ -56,7 +56,7 @@ class BotTest {
         assertEquals(bot.getTowers(), Set.of(),
             "The bot should not have any towers at the beginning.");
         assertEquals(bot.getBankAccount().getBalance(), initialBalance,
-            "The initial balance of the bot should be 1000.");
+            "The initial balance of the bot should be 250.");
         assertEquals(bot.getSpawnPoint(), mapManager.getBotSpawn(),
             "The bot's spawn cell should be the same as the one retrieved from the map manager.");
     }

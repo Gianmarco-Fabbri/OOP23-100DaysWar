@@ -1,7 +1,7 @@
 Initial Setup
 	At the start of the game:
 	• Both the player and the enemy start with 0 troops.
-	• Both have 1000 coins in their bank accounts.
+	• Both have 250 coins in their bank accounts.
 
 Game Structure
 	• The game is played over a 100-day cycle, where each day represents a turn for the player and the enemy.
@@ -28,13 +28,13 @@ During their turn, the player can perform the following actions:
 
 	4. Move Soldiers:
 	        Soldiers can be moved across the map.
-	        If a soldier moves to a cell occupied by an enemy unit, a battle is triggered.
+	        A soldier cannot move to a cell occupied by another unit: to fight an enemy, use the Attack action.
 
 	5. Skip Turn:
 	        Players can choose to skip their turn and save their resources for later actions.
 
     6. Attack:
-        When a soldier is near another unit it can attack it.
+        When a soldier is near an enemy unit it can attack it.
 
 Resource Management
 	• Each turn, the player accumulates coins as a resource. Coins are used for:
@@ -60,6 +60,7 @@ Additional Notes
 	    • Buildable Cells: Where towers can be constructed.
 	    • Non-Buildable Cells: Impassable terrain or obstacles.
 	    • Spawn Cells: Critical cells representing the bases of the players.
+	    • Bonus Cells: Give 100 coins to the first player who moves a soldier onto them.
 
 Victory Conditions
 	Immediate Victory:

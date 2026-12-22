@@ -45,7 +45,7 @@ class PlayerTest {
         assertEquals(spawnPoint, player.getSpawnPoint(),
                 "The player's spawn point should match the one provided");
         assertEquals(expectedInitialBalance, player.getBankAccount().getBalance(),
-                "The player's bank account balance should start at 1000");
+                "The player's bank account balance should start at 250");
         assertTrue(player.getUnits().isEmpty(),
                 "The player's unit set should be initially empty");
     }
