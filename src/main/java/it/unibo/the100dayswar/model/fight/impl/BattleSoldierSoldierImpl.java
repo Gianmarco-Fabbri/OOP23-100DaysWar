@@ -1,5 +1,8 @@
 package it.unibo.the100dayswar.model.fight.impl;
 
+import java.util.List;
+import java.util.stream.Stream;
+
 import it.unibo.the100dayswar.model.dice.api.Dice;
 import it.unibo.the100dayswar.model.dice.impl.DiceImpl;
 import it.unibo.the100dayswar.model.fight.api.BattleSoldierSoldier;
@@ -12,14 +15,16 @@ import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 public class BattleSoldierSoldierImpl implements BattleSoldierSoldier {
 
     private final Dice dice;
-    private int lastAttackerRoll;
-    private int lastDefenderRoll;
+    private List<Integer> lastAttackerDice;
+    private List<Integer> lastDefenderDice;
 
     /** 
      * Constructor for the class BattleSoldierSoldier.
      */
     public BattleSoldierSoldierImpl() {
         this.dice = new DiceImpl();
+        this.lastAttackerDice = List.of();
+        this.lastDefenderDice = List.of();
     }
     /**
      * start a fight between two soldier.
@@ -44,12 +49,12 @@ public class BattleSoldierSoldierImpl implements BattleSoldierSoldier {
      * @return the pair of soldiers, the first is the winner, the second is the loser, both are null in case of draw
       */
     private Pair<Soldier, Soldier> resolveFight(final Soldier attacker, final Soldier defender) {
-        lastAttackerRoll = calculateRollFromSoldier(attacker);
-        lastDefenderRoll = calculateRollFromSoldier(defender);
+        lastAttackerDice = rollDiceOfSoldier(attacker);
+        lastDefenderDice = rollDiceOfSoldier(defender);
 
-        if (lastAttackerRoll > lastDefenderRoll) {
+        if (getLastAttackerRoll() > getLastDefenderRoll()) {
             return new Pair<>(attacker, defender);
-        } else if (lastAttackerRoll < lastDefenderRoll) {
+        } else if (getLastAttackerRoll() < getLastDefenderRoll()) {
             return new Pair<>(defender, attacker);
         } else {
             return new Pair<>(null, null);
@@ -61,7 +66,7 @@ public class BattleSoldierSoldierImpl implements BattleSoldierSoldier {
      * @return the attacker's roll
      */
     public int getLastAttackerRoll() {
-        return lastAttackerRoll;
+        return calculateTotal(lastAttackerDice);
     }
 
     /**
@@ -69,19 +74,42 @@ public class BattleSoldierSoldierImpl implements BattleSoldierSoldier {
      * @return the defender's roll
      */
     public int getLastDefenderRoll() {
-        return lastDefenderRoll;
+        return calculateTotal(lastDefenderDice);
     }
+
     /**
-     * Calculate the roll of a specific soldier.
+     * Returns the faces of the dice rolled by the attacker in the last fight.
+     * @return the attacker's dice
+     */
+    public List<Integer> getLastAttackerDice() {
+        return List.copyOf(lastAttackerDice);
+    }
+
+    /**
+     * Returns the faces of the dice rolled by the defender in the last fight.
+     * @return the defender's dice
+     */
+    public List<Integer> getLastDefenderDice() {
+        return List.copyOf(lastDefenderDice);
+    }
+
+    /**
+     * Roll the dice of a specific soldier, one for each level.
      * 
      * @param soldier
-     * @return the roll of the soldier
+     * @return the faces of the dice
       */
-    private int calculateRollFromSoldier(final Soldier soldier) {
-        int total = 0;
-        for (int i = 0; i < soldier.getLevel(); i++) {
-            total += dice.roll();
-        }
-        return total;
+    private List<Integer> rollDiceOfSoldier(final Soldier soldier) {
+        return Stream.generate(dice::roll).limit(soldier.getLevel()).toList();
+    }
+
+    /**
+     * Calculate the total of some dice.
+     * 
+     * @param faces the faces of the dice
+     * @return the total
+      */
+    private int calculateTotal(final List<Integer> faces) {
+        return faces.stream().mapToInt(Integer::intValue).sum();
     }
 }
