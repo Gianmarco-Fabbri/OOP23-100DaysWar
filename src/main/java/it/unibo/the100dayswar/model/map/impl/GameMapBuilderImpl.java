@@ -150,10 +150,10 @@ public class GameMapBuilderImpl implements GameMapBuilder {
      * @return true if the path exist.
      */
     private boolean breadthFirstSearch(final Position start, final Position goal) {
-       final boolean[][] visited = new boolean[height][width];
+       final boolean[][] visited = new boolean[width][height];
        final Queue<Position> queue = new LinkedList<>();
         queue.add(start);
-        visited[start.getY()][start.getX()] = true;
+        visited[start.getX()][start.getY()] = true;
 
         while (!queue.isEmpty()) {
            final Position current = queue.poll();
@@ -163,9 +163,9 @@ public class GameMapBuilderImpl implements GameMapBuilder {
             }
 
             for (final Position neighbor : getNeighbors(current)) {
-                if (!visited[neighbor.getY()][neighbor.getX()]
-                    && grid[neighbor.getY()][neighbor.getX()].isBuildable()) {
-                        visited[neighbor.getY()][neighbor.getX()] = true;
+                if (!visited[neighbor.getX()][neighbor.getY()]
+                    && grid[neighbor.getX()][neighbor.getY()].isBuildable()) {
+                        visited[neighbor.getX()][neighbor.getY()] = true;
                         queue.add(neighbor);
                     }
             }
