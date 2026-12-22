@@ -5,7 +5,7 @@ import it.unibo.the100dayswar.controller.gamecontroller.api.GameController;
 import it.unibo.the100dayswar.model.fight.impl.BattleSoldierSoldierImpl;
 import it.unibo.the100dayswar.model.player.api.Player;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
-import it.unibo.the100dayswar.model.unit.api.Combatant;
+import it.unibo.the100dayswar.model.unit.api.Unit;
 import it.unibo.the100dayswar.view.gameover.GameLoseView;
 import it.unibo.the100dayswar.view.gameover.GameWinView;
 
@@ -32,11 +32,11 @@ public class GameControllerImpl implements GameController {
         final var selectedCell = mainController.getMapController().getSelectedCell();
         if (selectedCell.getSecond() != null && selectedCell.getSecond().getUnit().isPresent()) {
             final var unit = selectedCell.getSecond().getUnit().get();
-            if (unit instanceof Soldier) {
+            if (unit instanceof Soldier && isOwnedByHuman(unit)) {
                 final var soldier = (Soldier) unit;
                 final var adjacentCells = mainController.getMapController().getAdjacentCells(selectedCell.getSecond());
                 for (final var cell : adjacentCells) {
-                    if (cell.getUnit().isPresent() && cell.getUnit().get() instanceof Combatant) {
+                    if (cell.getUnit().isPresent() && !isOwnedByHuman(cell.getUnit().get())) {
                         final var defender = cell.getUnit().get();
                         if (defender instanceof Soldier) {
                             final BattleSoldierSoldierImpl battle = new BattleSoldierSoldierImpl();
@@ -76,6 +76,16 @@ public class GameControllerImpl implements GameController {
         if (mainController.getGameInstance().isOver()) {
             displayGameOver(mainController.getGameInstance().getWinner());
         }
+    }
+
+    /**
+     * Check if the unit is owned by the human player.
+     *
+     * @param unit the unit to check
+     * @return true if the unit is owned by the human player
+     */
+    private boolean isOwnedByHuman(final Unit unit) {
+        return mainController.getGameInstance().getHumanPlayer().getUnits().contains(unit);
     }
 
     /**
