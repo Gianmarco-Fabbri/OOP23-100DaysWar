@@ -45,66 +45,66 @@ Every important folder has its own README. Press a button to enter; the same but
       <th colspan="2" align="left">The project</th>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/README.md"><img src="docs/images/buttons/source.svg" alt="Source" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/README.md"><img src="docs/images/buttons/source.svg" alt="Source" width="160"></a></td>
       <td>A tour of the code: packages, design patterns and the life of a click</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/README.md"><img src="docs/images/buttons/model.svg" alt="Model" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/README.md"><img src="docs/images/buttons/model.svg" alt="Model" width="160"></a></td>
       <td>The rules of the war, with no window involved</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/controller/README.md"><img src="docs/images/buttons/controller.svg" alt="Controller" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/controller/README.md"><img src="docs/images/buttons/controller.svg" alt="Controller" width="160"></a></td>
       <td>How a click becomes an order, and how the news travels back</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/view/README.md"><img src="docs/images/buttons/view.svg" alt="View" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/view/README.md"><img src="docs/images/buttons/view.svg" alt="View" width="160"></a></td>
       <td>All the windows of the game, with screenshots</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/commons/README.md"><img src="docs/images/buttons/commons.svg" alt="Commons" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/commons/README.md"><img src="docs/images/buttons/commons.svg" alt="Commons" width="160"></a></td>
       <td>The small tools shared by the whole project</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/resources/README.md"><img src="docs/images/buttons/resources.svg" alt="Resources" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/resources/README.md"><img src="docs/images/buttons/resources.svg" alt="Resources" width="160"></a></td>
       <td>Pictures, font and rules, and how to replace them</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/test/README.md"><img src="docs/images/buttons/test.svg" alt="Tests" width="160"></a></td>
+      <td align="center" width="188"><a href="src/test/README.md"><img src="docs/images/buttons/test.svg" alt="Tests" width="160"></a></td>
       <td>What is tested, and how to run the tests</td>
     </tr>
     <tr>
       <th colspan="2" align="left">The model, one package at a time</th>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/map/README.md"><img src="docs/images/buttons/map.svg" alt="Map" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/map/README.md"><img src="docs/images/buttons/map.svg" alt="Map" width="160"></a></td>
       <td>How a map is born, the kinds of cells and who owns them</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/soldier/README.md"><img src="docs/images/buttons/soldier.svg" alt="Soldiers" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/soldier/README.md"><img src="docs/images/buttons/soldier.svg" alt="Soldiers" width="160"></a></td>
       <td>What soldiers can do, and what every level adds</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/tower/README.md"><img src="docs/images/buttons/tower.svg" alt="Towers" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/tower/README.md"><img src="docs/images/buttons/tower.svg" alt="Towers" width="160"></a></td>
       <td>Two towers, three levels, one line of sight</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/fight/README.md"><img src="docs/images/buttons/fight.svg" alt="Combat" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/fight/README.md"><img src="docs/images/buttons/fight.svg" alt="Combat" width="160"></a></td>
       <td>Three ways to fight, and the odds of the dice</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/turn/README.md"><img src="docs/images/buttons/turn.svg" alt="Turns" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/turn/README.md"><img src="docs/images/buttons/turn.svg" alt="Turns" width="160"></a></td>
       <td>Days, turns and the clock of the war</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/bot/README.md"><img src="docs/images/buttons/bot.svg" alt="Bot" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/bot/README.md"><img src="docs/images/buttons/bot.svg" alt="Bot" width="160"></a></td>
       <td>How your opponent chooses its next move</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/player/README.md"><img src="docs/images/buttons/player.svg" alt="Economy" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/player/README.md"><img src="docs/images/buttons/player.svg" alt="Economy" width="160"></a></td>
       <td>Where the coins come from, and where they go</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="src/main/java/it/unibo/the100dayswar/model/savedata/README.md"><img src="docs/images/buttons/savedata.svg" alt="Saves" width="160"></a></td>
+      <td align="center" width="188"><a href="src/main/java/it/unibo/the100dayswar/model/savedata/README.md"><img src="docs/images/buttons/savedata.svg" alt="Saves" width="160"></a></td>
       <td>What a saved match contains, and how it comes back to life</td>
     </tr>
   </tbody>
@@ -137,47 +137,47 @@ The complete rules are always one click away, in the game itself.
   </thead>
   <tbody>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/map.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/map.svg" alt="" width="32"></td>
       <td><b>Procedural map</b></td>
       <td>A new 10 × 10 grid for every match, always with a way between the two spawns</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/bot.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/bot.svg" alt="" width="32"></td>
       <td><b>AI opponent</b></td>
       <td>A bot that scores its possible actions and plays the best one</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/dice.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/dice.svg" alt="" width="32"></td>
       <td><b>Dice combat</b></td>
       <td>Fights between soldiers decided by one die for each level</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/player.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/player.svg" alt="" width="32"></td>
       <td><b>Economy</b></td>
       <td>Coins to earn every day and to spend on units and upgrades</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/tower.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/tower.svg" alt="" width="32"></td>
       <td><b>Tower defense</b></td>
       <td>Towers that fire on their own, with three levels</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/soldier.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/soldier.svg" alt="" width="32"></td>
       <td><b>Soldiers</b></td>
       <td>Units that move, fight and conquer the cells they cross</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/window.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/window.svg" alt="" width="32"></td>
       <td><b>Live statistics</b></td>
       <td>Soldiers, towers, territory and coins of both sides, always up to date</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/savedata.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/savedata.svg" alt="" width="32"></td>
       <td><b>Save and load</b></td>
       <td>Stop the war today, continue it tomorrow</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/about.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/about.svg" alt="" width="32"></td>
       <td><b>In-game manual</b></td>
       <td>The rules can be read at any time</td>
     </tr>
@@ -196,17 +196,17 @@ The complete rules are always one click away, in the game itself.
   </thead>
   <tbody>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/flag.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/flag.svg" alt="" width="32"></td>
       <td><b>Tower variants</b></td>
       <td>Basic towers hit harder for their price, advanced ones last longer</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/gear.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/gear.svg" alt="" width="32"></td>
       <td><b>Smarter bot</b></td>
       <td>It balances soldiers and towers, and keeps the road of its soldiers free</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="docs/images/icons/star.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="docs/images/icons/star.svg" alt="" width="32"></td>
       <td><b>Bonus cells</b></td>
       <td>Eight hidden cells give 100 coins to the first player who reaches them</td>
     </tr>

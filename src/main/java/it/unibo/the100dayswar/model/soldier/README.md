@@ -39,8 +39,8 @@ The only units that move, and the only ones that can win the war before day 100.
   <tbody>
     <tr>
       <td align="center">1</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/soldier1.svg" alt="Soldier, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy1.svg" alt="Bot soldier, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/soldier1.svg" alt="Soldier, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy1.svg" alt="Bot soldier, level 1" width="72"></td>
       <td align="center">200</td>
       <td align="center">1</td>
       <td align="center">30</td>
@@ -48,8 +48,8 @@ The only units that move, and the only ones that can win the war before day 100.
     </tr>
     <tr>
       <td align="center">2</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/soldier2.svg" alt="Soldier, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy2.svg" alt="Bot soldier, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/soldier2.svg" alt="Soldier, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy2.svg" alt="Bot soldier, level 2" width="72"></td>
       <td align="center">250</td>
       <td align="center">2</td>
       <td align="center">60</td>
@@ -57,8 +57,8 @@ The only units that move, and the only ones that can win the war before day 100.
     </tr>
     <tr>
       <td align="center">3</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/soldier3.svg" alt="Soldier, level 3" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy3.svg" alt="Bot soldier, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/soldier3.svg" alt="Soldier, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy3.svg" alt="Bot soldier, level 3" width="72"></td>
       <td align="center">350</td>
       <td align="center">3</td>
       <td align="center">90</td>

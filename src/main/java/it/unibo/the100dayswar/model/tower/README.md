@@ -38,24 +38,24 @@ Towers stay where they are built, conquer their cell and fire by themselves. The
   <tbody>
     <tr>
       <td align="center">1</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/human_basic1.svg" alt="Basic tower, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy_basic1.svg" alt="Bot basic tower, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/human_basic1.svg" alt="Basic tower, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy_basic1.svg" alt="Bot basic tower, level 1" width="72"></td>
       <td align="center">75</td>
       <td align="center">25</td>
       <td>50 coins</td>
     </tr>
     <tr>
       <td align="center">2</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/human_basic2.svg" alt="Basic tower, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy_basic2.svg" alt="Bot basic tower, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/human_basic2.svg" alt="Basic tower, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy_basic2.svg" alt="Bot basic tower, level 2" width="72"></td>
       <td align="center">150</td>
       <td align="center">50</td>
       <td>50 more</td>
     </tr>
     <tr>
       <td align="center">3</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/human_basic3.svg" alt="Basic tower, level 3" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy_basic3.svg" alt="Bot basic tower, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/human_basic3.svg" alt="Basic tower, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy_basic3.svg" alt="Bot basic tower, level 3" width="72"></td>
       <td align="center">300</td>
       <td align="center">100</td>
       <td>100 more</td>
@@ -79,24 +79,24 @@ Towers stay where they are built, conquer their cell and fire by themselves. The
   <tbody>
     <tr>
       <td align="center">1</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/human_advanced1.svg" alt="Advanced tower, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy_advanced1.svg" alt="Bot advanced tower, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/human_advanced1.svg" alt="Advanced tower, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy_advanced1.svg" alt="Bot advanced tower, level 1" width="72"></td>
       <td align="center">200</td>
       <td align="center">37</td>
       <td>100 coins</td>
     </tr>
     <tr>
       <td align="center">2</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/human_advanced2.svg" alt="Advanced tower, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy_advanced2.svg" alt="Bot advanced tower, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/human_advanced2.svg" alt="Advanced tower, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy_advanced2.svg" alt="Bot advanced tower, level 2" width="72"></td>
       <td align="center">400</td>
       <td align="center">74</td>
       <td>100 more</td>
     </tr>
     <tr>
       <td align="center">3</td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/human_advanced3.svg" alt="Advanced tower, level 3" width="72"></td>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/enemy_advanced3.svg" alt="Bot advanced tower, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/human_advanced3.svg" alt="Advanced tower, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/enemy_advanced3.svg" alt="Bot advanced tower, level 3" width="72"></td>
       <td align="center">800</td>
       <td align="center">148</td>
       <td>200 more</td>

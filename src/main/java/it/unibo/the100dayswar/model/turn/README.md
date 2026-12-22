@@ -42,22 +42,22 @@ Buying, upgrading, moving and skipping end your turn. In [GameTurnManagerImpl](i
   </thead>
   <tbody>
     <tr>
-      <td align="center" width="32"><img src="../../../../../../../../docs/images/icons/turn.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="../../../../../../../../docs/images/icons/turn.svg" alt="" width="32"></td>
       <td>Length of a day</td>
       <td>4 seconds</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="../../../../../../../../docs/images/icons/flag.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="../../../../../../../../docs/images/icons/flag.svg" alt="" width="32"></td>
       <td>Length of the war</td>
       <td>100 days</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="../../../../../../../../docs/images/icons/player.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="../../../../../../../../docs/images/icons/player.svg" alt="" width="32"></td>
       <td>Coins for both players, every day</td>
       <td>50</td>
     </tr>
     <tr>
-      <td align="center" width="32"><img src="../../../../../../../../docs/images/icons/bell.svg" alt="" width="32"></td>
+      <td align="center" width="60"><img src="../../../../../../../../docs/images/icons/bell.svg" alt="" width="32"></td>
       <td>Days without an action before the turn passes</td>
       <td>4</td>
     </tr>

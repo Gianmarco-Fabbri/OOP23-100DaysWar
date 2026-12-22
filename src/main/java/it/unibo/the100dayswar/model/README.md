@@ -37,35 +37,35 @@ The rules of the war. The rest of the project talks to a single interface, [Mode
   </thead>
   <tbody>
     <tr>
-      <td align="center" width="160"><a href="map/README.md"><img src="../../../../../../../docs/images/buttons/map.svg" alt="Map" width="160"></a></td>
+      <td align="center" width="188"><a href="map/README.md"><img src="../../../../../../../docs/images/buttons/map.svg" alt="Map" width="160"></a></td>
       <td><a href="map"><code>map</code></a>, <a href="cell"><code>cell</code></a><br>Build the map and know who owns every cell</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="soldier/README.md"><img src="../../../../../../../docs/images/buttons/soldier.svg" alt="Soldiers" width="160"></a></td>
+      <td align="center" width="188"><a href="soldier/README.md"><img src="../../../../../../../docs/images/buttons/soldier.svg" alt="Soldiers" width="160"></a></td>
       <td><a href="soldier"><code>soldier</code></a><br>The units that march, fight and conquer</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="tower/README.md"><img src="../../../../../../../docs/images/buttons/tower.svg" alt="Towers" width="160"></a></td>
+      <td align="center" width="188"><a href="tower/README.md"><img src="../../../../../../../docs/images/buttons/tower.svg" alt="Towers" width="160"></a></td>
       <td><a href="tower"><code>tower</code></a><br>The units that stay and fire</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="fight/README.md"><img src="../../../../../../../docs/images/buttons/fight.svg" alt="Combat" width="160"></a></td>
+      <td align="center" width="188"><a href="fight/README.md"><img src="../../../../../../../docs/images/buttons/fight.svg" alt="Combat" width="160"></a></td>
       <td><a href="fight"><code>fight</code></a>, <a href="dice"><code>dice</code></a><br>Decide what happens when two units meet</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="turn/README.md"><img src="../../../../../../../docs/images/buttons/turn.svg" alt="Turns" width="160"></a></td>
+      <td align="center" width="188"><a href="turn/README.md"><img src="../../../../../../../docs/images/buttons/turn.svg" alt="Turns" width="160"></a></td>
       <td><a href="turn"><code>turn</code></a><br>Days, turns and the clock</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="bot/README.md"><img src="../../../../../../../docs/images/buttons/bot.svg" alt="Bot" width="160"></a></td>
+      <td align="center" width="188"><a href="bot/README.md"><img src="../../../../../../../docs/images/buttons/bot.svg" alt="Bot" width="160"></a></td>
       <td><a href="bot"><code>bot</code></a>, <a href="pathfinder"><code>pathfinder</code></a><br>The opponent and the way it finds its road</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="player/README.md"><img src="../../../../../../../docs/images/buttons/player.svg" alt="Economy" width="160"></a></td>
+      <td align="center" width="188"><a href="player/README.md"><img src="../../../../../../../docs/images/buttons/player.svg" alt="Economy" width="160"></a></td>
       <td><a href="player"><code>player</code></a>, <a href="playeraction"><code>playeraction</code></a>, <a href="bankaccount"><code>bankaccount</code></a><br>The players, what they can do and what they can afford</td>
     </tr>
     <tr>
-      <td align="center" width="160"><a href="savedata/README.md"><img src="../../../../../../../docs/images/buttons/savedata.svg" alt="Saves" width="160"></a></td>
+      <td align="center" width="188"><a href="savedata/README.md"><img src="../../../../../../../docs/images/buttons/savedata.svg" alt="Saves" width="160"></a></td>
       <td><a href="savedata"><code>savedata</code></a>, <a href="loaddata"><code>loaddata</code></a>, <a href="gamedata"><code>gamedata</code></a><br>Write a match to a file and read it back</td>
     </tr>
   </tbody>

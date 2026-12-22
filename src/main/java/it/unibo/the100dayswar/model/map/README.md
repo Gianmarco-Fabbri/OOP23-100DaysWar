@@ -58,17 +58,17 @@ A soldier can therefore always reach the other side of a new map.
   </thead>
   <tbody>
     <tr>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/spawn.svg" alt="Spawn" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/spawn.svg" alt="Spawn" width="72"></td>
       <td><b>Spawn</b></td>
       <td>The soldiers of a player appear here. Reach the one of your enemy and you win</td>
     </tr>
     <tr>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/bonus.svg" alt="Bonus cell" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/bonus.svg" alt="Bonus cell" width="72"></td>
       <td><b>Bonus cell</b></td>
       <td>Gives 100 coins to the first player who moves a soldier onto it, then it becomes a cell like the others</td>
     </tr>
     <tr>
-      <td align="center" width="72"><img src="../../../../../../../../docs/images/units/obstacle.svg" alt="Obstacle" width="72"></td>
+      <td align="center" width="100"><img src="../../../../../../../../docs/images/units/obstacle.svg" alt="Obstacle" width="72"></td>
       <td><b>Obstacle</b></td>
       <td>Nobody can enter or build here, and towers cannot see through it</td>
     </tr>

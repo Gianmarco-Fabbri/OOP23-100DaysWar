@@ -47,44 +47,44 @@ The chest of the project: the pictures, the font and the rules loaded by the gam
   <tbody>
     <tr>
       <td>Soldier</td>
-      <td align="center" width="72"><img src="../../../docs/images/units/soldier1.svg" alt="Soldier, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/soldier2.svg" alt="Soldier, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/soldier3.svg" alt="Soldier, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/soldier1.svg" alt="Soldier, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/soldier2.svg" alt="Soldier, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/soldier3.svg" alt="Soldier, level 3" width="72"></td>
       <td><code>soldier1.png</code> … <code>soldier3.png</code></td>
     </tr>
     <tr>
       <td>Bot soldier</td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy1.svg" alt="Bot soldier, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy2.svg" alt="Bot soldier, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy3.svg" alt="Bot soldier, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy1.svg" alt="Bot soldier, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy2.svg" alt="Bot soldier, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy3.svg" alt="Bot soldier, level 3" width="72"></td>
       <td><code>enemy1.png</code> … <code>enemy3.png</code></td>
     </tr>
     <tr>
       <td>Basic tower</td>
-      <td align="center" width="72"><img src="../../../docs/images/units/human_basic1.svg" alt="Basic tower, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/human_basic2.svg" alt="Basic tower, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/human_basic3.svg" alt="Basic tower, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/human_basic1.svg" alt="Basic tower, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/human_basic2.svg" alt="Basic tower, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/human_basic3.svg" alt="Basic tower, level 3" width="72"></td>
       <td><code>human_basic1.png</code> …</td>
     </tr>
     <tr>
       <td>Advanced tower</td>
-      <td align="center" width="72"><img src="../../../docs/images/units/human_advanced1.svg" alt="Advanced tower, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/human_advanced2.svg" alt="Advanced tower, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/human_advanced3.svg" alt="Advanced tower, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/human_advanced1.svg" alt="Advanced tower, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/human_advanced2.svg" alt="Advanced tower, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/human_advanced3.svg" alt="Advanced tower, level 3" width="72"></td>
       <td><code>human_advanced1.png</code> …</td>
     </tr>
     <tr>
       <td>Bot basic tower</td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy_basic1.svg" alt="Bot basic tower, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy_basic2.svg" alt="Bot basic tower, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy_basic3.svg" alt="Bot basic tower, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy_basic1.svg" alt="Bot basic tower, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy_basic2.svg" alt="Bot basic tower, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy_basic3.svg" alt="Bot basic tower, level 3" width="72"></td>
       <td><code>enemy_basic1.png</code> …</td>
     </tr>
     <tr>
       <td>Bot advanced tower</td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy_advanced1.svg" alt="Bot advanced tower, level 1" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy_advanced2.svg" alt="Bot advanced tower, level 2" width="72"></td>
-      <td align="center" width="72"><img src="../../../docs/images/units/enemy_advanced3.svg" alt="Bot advanced tower, level 3" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy_advanced1.svg" alt="Bot advanced tower, level 1" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy_advanced2.svg" alt="Bot advanced tower, level 2" width="72"></td>
+      <td align="center" width="100"><img src="../../../docs/images/units/enemy_advanced3.svg" alt="Bot advanced tower, level 3" width="72"></td>
       <td><code>enemy_advanced1.png</code> …</td>
     </tr>
   </tbody>
