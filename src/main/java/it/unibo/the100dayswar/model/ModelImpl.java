@@ -11,6 +11,7 @@ import java.util.stream.Stream;
 import it.unibo.the100dayswar.commons.patterns.Observer;
 import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.model.bot.api.BotPlayer;
+import it.unibo.the100dayswar.model.bot.impl.ActionType;
 import it.unibo.the100dayswar.model.bot.impl.SimpleBot;
 import it.unibo.the100dayswar.model.cell.api.Cell;
 import it.unibo.the100dayswar.model.gamedata.api.GameData;
@@ -82,12 +83,17 @@ public class ModelImpl implements Model {
         final GameLoader loader = path.isPresent() ? new GameLoaderImpl(path.get()) : new GameLoaderImpl();
         final GameData data = loader.loadGame()
             .orElseThrow(() -> new IllegalStateException("The saved game could not be loaded"));
-        this.mapManager = new MapManagerImpl(data.getMapManager());
+        this.mapManager = data.getMapManager();
         this.turnManager = data.getGameTurnManager();
         // Inject the GameMap into the TurnManager for tower LOS checking
         ((GameTurnManagerImpl) this.turnManager).setGameMap(buildGameMap());
-        this.players = List.of(new SimpleBot(data.getBotData()), data.getHumanData());
+        this.players = List.of(data.getBotData(), data.getHumanData());
+        // The observers of the bot actions are static, so they are not saved with the game
+        ActionType.clear();
+        ActionType.add(mapManager);
         this.gameStatistics = new GameStatisticsImpl(players, mapManager);
+        gameStatistics.updateAllStatistics();
+        this.turnManager.startTimer();
     }
 
     /**

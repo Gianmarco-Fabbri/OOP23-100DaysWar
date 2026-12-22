@@ -135,10 +135,11 @@ public class GameTurnManagerImpl implements GameTurnManager {
         }
     }
     /**
-     * start the timer for the day.
+     * start the timer for the day, stopping the previous one if it is still running.
      */
     @Override
     public void startTimer() {
+        stopTimer();
         final TimerTask dayTimer;
         this.timer = new Timer();
         dayTimer = new TimerTask() {

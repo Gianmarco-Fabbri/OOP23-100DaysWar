@@ -47,7 +47,7 @@ public class SimpleBot extends PlayerImpl implements BotPlayer {
      * @param botPlayer the bot player to copy
      */
     public SimpleBot(final BotPlayer botPlayer) {
-        super(botPlayer.getUsername(), botPlayer.getSpawnPoint());
+        super(botPlayer);
         this.mapManager = botPlayer.getMapManager();
         this.strategy = botPlayer.getStrategy();
         this.enemySpawnPoint = mapManager.getPlayerSpawn();

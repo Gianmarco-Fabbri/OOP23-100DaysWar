@@ -2,7 +2,6 @@ package it.unibo.the100dayswar.model.savedata;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import org.junit.jupiter.api.Test;
@@ -28,53 +27,53 @@ class GameDataTest extends AbstractGameTest {
     }
 
     /**
-     * Test to verify getHumanData returns a deep copy.
+     * Test to verify getHumanData returns the same instance.
      */
     @Test
-    void testGetPlayerDataReturnsDeepCopy() {
-        final Player copy = getMockGameData().getHumanData();
-        assertNotSame(getMockHumanPlayer(), copy);
+    void testGetHumanDataReturnsSameInstance() {
+        final Player human = getMockGameData().getHumanData();
+        assertSame(human, getMockGameData().getHumanData());
 
-        assertEquals(getMockHumanPlayer().getBankAccount(), copy.getBankAccount());
-        assertEquals(getMockHumanPlayer().getSoldiers(), copy.getSoldiers());
-        assertEquals(getMockHumanPlayer().getSpawnPoint(), copy.getSpawnPoint());
-        assertEquals(getMockHumanPlayer().getTowers(), copy.getTowers());
-        assertEquals(getMockHumanPlayer().getUnits(), copy.getUnits());
-        assertEquals(getMockHumanPlayer().getUsername(), copy.getUsername());
+        assertEquals(getMockHumanPlayer().getBankAccount(), human.getBankAccount());
+        assertEquals(getMockHumanPlayer().getSoldiers(), human.getSoldiers());
+        assertEquals(getMockHumanPlayer().getSpawnPoint(), human.getSpawnPoint());
+        assertEquals(getMockHumanPlayer().getTowers(), human.getTowers());
+        assertEquals(getMockHumanPlayer().getUnits(), human.getUnits());
+        assertEquals(getMockHumanPlayer().getUsername(), human.getUsername());
     }
 
     /**
-     * Test to verify getBotData returns a deep copy.
+     * Test to verify getBotData returns the same instance.
      */
     @Test
-    void testGetBotDataReturnsDeepCopy() {
-        final Player copy = getMockGameData().getBotData();
+    void testGetBotDataReturnsSameInstance() {
+        final Player bot = getMockGameData().getBotData();
 
-        assertNotSame(getMockBotPlayer(), copy);
+        assertSame(bot, getMockGameData().getBotData());
 
-        assertEquals(getMockBotPlayer().getBankAccount(), copy.getBankAccount());
-        assertEquals(getMockBotPlayer().getSoldiers(), copy.getSoldiers());
-        assertEquals(getMockBotPlayer().getSpawnPoint(), copy.getSpawnPoint());
-        assertEquals(getMockBotPlayer().getTowers(), copy.getTowers());
-        assertEquals(getMockBotPlayer().getUnits(), copy.getUnits());
-        assertEquals(getMockBotPlayer().getUsername(), copy.getUsername());
+        assertEquals(getMockBotPlayer().getBankAccount(), bot.getBankAccount());
+        assertEquals(getMockBotPlayer().getSoldiers(), bot.getSoldiers());
+        assertEquals(getMockBotPlayer().getSpawnPoint(), bot.getSpawnPoint());
+        assertEquals(getMockBotPlayer().getTowers(), bot.getTowers());
+        assertEquals(getMockBotPlayer().getUnits(), bot.getUnits());
+        assertEquals(getMockBotPlayer().getUsername(), bot.getUsername());
     }
 
     /**
-     * Test to verify getMapManager returns a deep copy.
+     * Test to verify getMapManager returns the same instance.
      */
     @Test
-    void testGetGameMapReturnsDeepCopy() {
-        final MapManager copy = getMockGameData().getMapManager();
+    void testGetMapManagerReturnsSameInstance() {
+        final MapManager mapManager = getMockGameData().getMapManager();
 
-        assertNotSame(getMockGameMapManager(), copy);
+        assertSame(mapManager, getMockGameData().getMapManager());
 
         assertEquals(
             getMockGameMapManager().getMapAsAStream().collect(Collectors.toList()),
-            copy.getMapAsAStream().collect(Collectors.toList())
+            mapManager.getMapAsAStream().collect(Collectors.toList())
         );
 
-        assertEquals(getMockGameMapManager().getPlayersCells(), copy.getPlayersCells());
+        assertEquals(getMockGameMapManager().getPlayersCells(), mapManager.getPlayersCells());
     }
 
     /**
