@@ -1,7 +1,7 @@
 package it.unibo.the100dayswar.model.cell.impl;
 
-import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArraySet;
 
 import it.unibo.the100dayswar.commons.patterns.Observer;
 import it.unibo.the100dayswar.commons.utilities.api.ResourceGenerator;
@@ -24,7 +24,8 @@ public class BonusCellImpl extends CellImpl implements BonusCell {
      */
     public BonusCellImpl(final Cell decoratedCell) {
         super(decoratedCell);
-        this.observers = new HashSet<>();
+        // While a game is being loaded the players are still empty, so a HashSet would consider them equal and lose one
+        this.observers = new CopyOnWriteArraySet<>();
         this.bonusActive = true;
     }
     /** 

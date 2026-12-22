@@ -14,6 +14,7 @@ import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.model.bot.api.BotPlayer;
 import it.unibo.the100dayswar.model.bot.impl.ActionType;
 import it.unibo.the100dayswar.model.bot.impl.SimpleBot;
+import it.unibo.the100dayswar.model.cell.api.BonusCell;
 import it.unibo.the100dayswar.model.cell.api.Cell;
 import it.unibo.the100dayswar.model.gamedata.api.GameData;
 import it.unibo.the100dayswar.model.gamedata.impl.GameDataImpl;
@@ -66,6 +67,11 @@ public class ModelImpl implements Model {
         this.players = List.of(new SimpleBot(mapManager), new HumanPlayerImpl(namePlayer, mapManager.getPlayerSpawn()));
         this.turnManager = new GameTurnManagerImpl(players);
         this.mapManager.attach(turnManager);
+        // The bonus cells give their resources only to the players that observe them
+        this.mapManager.getMapAsAStream()
+            .filter(cell -> cell instanceof BonusCell)
+            .map(cell -> (BonusCell) cell)
+            .forEach(bonusCell -> players.forEach(bonusCell::attach));
         // Inject the GameMap into the TurnManager for tower LOS checking
         ((GameTurnManagerImpl) this.turnManager).setGameMap(buildGameMap());
         this.gameStatistics = new GameStatisticsImpl(players, mapManager);
