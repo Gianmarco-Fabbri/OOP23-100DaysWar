@@ -36,7 +36,7 @@ public class MainControllerImpl implements MainController {
     private final GameController gameController;
     private Model model;
 
-    private final EventBus eventBus;
+    private EventBus eventBus;
 
     /**
      * Constructor of the main controller.
@@ -160,6 +160,8 @@ public class MainControllerImpl implements MainController {
             this.model.stopTimer();
         }
         this.model = game;
+        // The views of the previous game are still subscribed to its bus
+        this.eventBus = new EventBus();
         this.model.setUpdateCallback(() -> {
             SwingUtilities.invokeLater(() -> {
                 this.model.getGameStatistics().updateAllStatistics();

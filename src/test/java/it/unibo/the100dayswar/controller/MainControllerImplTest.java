@@ -12,14 +12,20 @@ import java.util.concurrent.TimeoutException;
 
 import org.junit.jupiter.api.Test;
 
+import io.reactivex.rxjava3.observers.TestObserver;
+import it.unibo.the100dayswar.controller.events.GameUpdateEvent;
+import it.unibo.the100dayswar.controller.maincontroller.api.MainController;
+import it.unibo.the100dayswar.controller.maincontroller.impl.MainControllerImpl;
 
 /**
  * Test class for MainControllerImpl to verify the behavior of timeout 
- * handling in the asynchronous methods saveGame and loadOldGame.
+ * handling in the asynchronous methods saveGame and loadOldGame and
+ * the separation between the events of different games.
  */
 class MainControllerImplTest {
     private static final int SLEEP_TIME = 2000; // Simulated task duration in milliseconds
     private static final int TIMEOUT = 1; // Timeout in seconds
+    private static final String PLAYER_NAME = "TestPlayer";
 
     /**
      * Tests that a simulated save or load operation fails when it exceeds the defined timeout.
@@ -28,6 +34,24 @@ class MainControllerImplTest {
     void testSaveGameTimeout() {
         final boolean result = simulateTaskWithTimeout();
         assertFalse(result, "The operation should fail due to timeout");
+    }
+
+    /**
+     * Tests that the subscribers of a game, such as its views, do not receive the events of the next one.
+     */
+    @Test
+    void testEventsOfDifferentGames() {
+        final MainController mainController = new MainControllerImpl();
+        mainController.startNewGame(PLAYER_NAME);
+        mainController.getGameInstance().stopTimer();
+        final TestObserver<GameUpdateEvent> subscriber = mainController.getEventBus().on(GameUpdateEvent.class).test();
+        mainController.getEventBus().publish(new GameUpdateEvent());
+        subscriber.assertValueCount(1);
+
+        mainController.startNewGame(PLAYER_NAME);
+        mainController.getGameInstance().stopTimer();
+        mainController.getEventBus().publish(new GameUpdateEvent());
+        subscriber.assertValueCount(1);
     }
 
     /**

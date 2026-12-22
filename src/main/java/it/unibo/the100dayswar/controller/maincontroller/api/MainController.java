@@ -87,7 +87,7 @@ public interface MainController {
     java.util.concurrent.CompletableFuture<Boolean> loadOldGame(String path);
 
     /**
-     * Returns the event bus for messaging.
+     * Returns the event bus for messaging, which is different for each game.
      * @return the event bus
      */
     it.unibo.the100dayswar.controller.events.EventBus getEventBus();
