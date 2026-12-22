@@ -1,8 +1,13 @@
 package it.unibo.the100dayswar.model.bot;
 
+import it.unibo.the100dayswar.commons.utilities.impl.Pair;
 import it.unibo.the100dayswar.model.map.api.MapManager;
 import it.unibo.the100dayswar.model.map.impl.GameMapBuilderImpl;
 import it.unibo.the100dayswar.model.map.impl.MapManagerImpl;
+import it.unibo.the100dayswar.model.player.api.HumanPlayer;
+import it.unibo.the100dayswar.model.player.impl.HumanPlayerImpl;
+import it.unibo.the100dayswar.model.soldier.api.Soldier;
+import it.unibo.the100dayswar.model.soldier.impl.SoldierImpl;
 import it.unibo.the100dayswar.model.tower.api.Tower;
 import it.unibo.the100dayswar.model.bot.api.BotPlayer;
 import it.unibo.the100dayswar.model.bot.api.DecisionMaker;
@@ -11,6 +16,7 @@ import it.unibo.the100dayswar.model.bot.impl.DecisionMakerImpl;
 import it.unibo.the100dayswar.model.bot.impl.SimpleBot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Optional;
@@ -67,5 +73,22 @@ class BotTest {
         final Optional<Tower> tower = bot.getTowers().stream().findFirst();
         assertTrue(tower.isPresent(),
             "The tower should be positioned correctly.");
+    }
+
+    @Test
+    void occupiedEnemySpawnTest() {
+        final HumanPlayer enemy = new HumanPlayerImpl("Player1", mapManager.getPlayerSpawn());
+        mapManager.update(new Pair<>(new SoldierImpl(enemy), mapManager.getPlayerSpawn()));
+        assertTrue(bot.getEnemySpawnPoint().getUnit().isPresent(),
+            "The enemy's spawn cell should be occupied by the soldier.");
+
+        // Without resources the bot can only move its soldier
+        bot.spendResources(bot.getBankAccount().getBalance());
+        final Soldier soldier = new SoldierImpl(bot);
+        bot.addUnit(soldier);
+        mapManager.update(new Pair<>(soldier, mapManager.getBotSpawn()));
+        bot.makeMove();
+        assertNotEquals(bot.getSpawnPoint().getPosition(), soldier.getPosition().getPosition(),
+            "The bot should move its soldier even if the enemy's spawn is occupied.");
     }
 }

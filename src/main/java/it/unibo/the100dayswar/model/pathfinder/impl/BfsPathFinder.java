@@ -62,7 +62,8 @@ public class BfsPathFinder implements PathFinder {
                 return reconstructPath(cameFrom, start, destination);
             }
             for (final Cell neighbor : getNeighbors(current)) {
-                if (!visited.contains(neighbor) && neighbor.isFree()) {
+                // The destination can be occupied, otherwise a unit on it would hide the whole path
+                if (!visited.contains(neighbor) && (neighbor.isFree() || neighbor.equals(destination))) {
                     visited.add(neighbor);
                     cameFrom.put(neighbor, current);
                     queue.add(neighbor);
@@ -97,7 +98,7 @@ public class BfsPathFinder implements PathFinder {
      * Gets the neighbors of a cell.
      *
      * @param cell the cell for which to get neighbors
-     * @return a list of adjacent cells that are free
+     * @return a list of adjacent cells that are not obstacles
      */
     private List<Cell> getNeighbors(final Cell cell) {
         final int x = cell.getPosition().getX();
@@ -107,7 +108,7 @@ public class BfsPathFinder implements PathFinder {
         final int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
         for (final int[] dir : directions) {
             final Cell neighbor = cellMap.get(new Coordinate(x + dir[0], y + dir[1]));
-            if (neighbor != null && neighbor.isFree()) {
+            if (neighbor != null && neighbor.isBuildable()) {
                 neighbors.add(neighbor);
             }
         }

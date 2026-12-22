@@ -11,6 +11,7 @@ import it.unibo.the100dayswar.model.cell.api.Cell;
 public interface PathFinder {
     /**
      * Finds the shortest path from a start cell to a goal cell.
+     * The path crosses only free cells, but the goal cell can be occupied by a unit.
      * 
      * @param start       The starting cell.
      * @param destination The goal cell.
