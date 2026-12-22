@@ -52,6 +52,8 @@ tasks.test {
     useJUnitPlatform()
     val testHome = layout.buildDirectory.dir("test-home")
     systemProperty("user.home", testHome.get().asFile.absolutePath)
+    // The tests draw the screens in memory, without opening any window
+    systemProperty("java.awt.headless", "true")
     doFirst {
         testHome.get().asFile.resolve("Documents").mkdirs()
     }
