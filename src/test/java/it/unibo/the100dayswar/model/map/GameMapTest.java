@@ -81,6 +81,25 @@ class GameMapTest {
     }
 
     @Test
+    void testNumberOfBonusCellsAndObstacles() {
+        for (int i = 0; i < GENERATED_MAPS; i++) {
+            final List<Cell> cells = new GameMapBuilderImpl(WIDTH, HEIGHT)
+                    .initializeBuildableCells()
+                    .addSpawnCells()
+                    .addBonusCell(BONUS_CELLS_COUNT)
+                    .addObstacles(HIGH_OBSTACLE_COUNT)
+                    .build()
+                    .getAllCells()
+                    .collect(Collectors.toList());
+
+            assertEquals(BONUS_CELLS_COUNT, cells.stream().filter(cell -> cell instanceof BonusCell).count(),
+                    "The bonus cells should not be replaced.");
+            assertEquals(HIGH_OBSTACLE_COUNT, cells.stream().filter(cell -> !cell.isBuildable()).count(),
+                    "The obstacles should be placed on different cells.");
+        }
+    }
+
+    @Test
     void testPathBetweenSpawns() {
         for (int i = 0; i < GENERATED_MAPS; i++) {
             final Set<Cell> cells = new GameMapBuilderImpl(WIDTH, HEIGHT)

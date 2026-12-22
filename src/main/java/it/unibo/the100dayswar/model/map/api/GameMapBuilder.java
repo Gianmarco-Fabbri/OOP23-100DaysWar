@@ -20,14 +20,14 @@ public interface GameMapBuilder extends Serializable {
     GameMapBuilder addSpawnCells();
 
     /**
-     * Add a specified number of obstacle cells randomly on the map.
+     * Add a specified number of obstacle cells randomly on the map, replacing only ordinary cells.
      * @param numberOfObstacles The number of obstacle cells to add.
      * @return The current instance of the builder.
      */
     GameMapBuilder addObstacles(int numberOfObstacles);
 
     /**
-     * Add a specified number of bonus cells randomly on the map.
+     * Add a specified number of bonus cells randomly on the map, replacing only ordinary cells.
      * @param numberOfBonusCell The number of bonus cells to add.
      * @return The current instance of the builder.
      */

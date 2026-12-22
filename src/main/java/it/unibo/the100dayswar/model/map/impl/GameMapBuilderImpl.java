@@ -2,6 +2,7 @@ package it.unibo.the100dayswar.model.map.impl;
 
 import it.unibo.the100dayswar.commons.utilities.api.Position;
 import it.unibo.the100dayswar.commons.utilities.impl.PositionImpl;
+import it.unibo.the100dayswar.model.cell.api.BonusCell;
 import it.unibo.the100dayswar.model.cell.api.Cell;
 import it.unibo.the100dayswar.model.cell.impl.BonusCellImpl;
 import it.unibo.the100dayswar.model.cell.impl.CellImpl;
@@ -73,7 +74,7 @@ public class GameMapBuilderImpl implements GameMapBuilder {
             final int x = random.nextInt(width);
             final int y = random.nextInt(height);
 
-            if (grid[x][y].isSpawn()) { 
+            if (!isOrdinary(grid[x][y])) {
                 continue;
             }
            final Cell tempObstacle = new CellImpl(new PositionImpl(x, y), false, false);
@@ -102,7 +103,7 @@ public class GameMapBuilderImpl implements GameMapBuilder {
             final int x = random.nextInt(width);
             final int y = random.nextInt(height);
 
-            if (!grid[x][y].isSpawn() && grid[x][y].isFree()) { 
+            if (isOrdinary(grid[x][y])) {
                 grid[x][y] = new BonusCellImpl(new CellImpl(new PositionImpl(x, y), true, false));
                 bonusCellAdded++;
             }
@@ -117,6 +118,14 @@ public class GameMapBuilderImpl implements GameMapBuilder {
     @Override
     public GameMap build() {
         return new GameMapImpl(width, height, grid);
+    }
+    /**
+     * method to check if a cell can become an obstacle or a bonus cell.
+     * @param cell is the cell analyzed.
+     * @return true if the cell is not already a spawn, an obstacle or a bonus cell.
+     */
+    private boolean isOrdinary(final Cell cell) {
+        return cell.isFree() && !cell.isSpawn() && !(cell instanceof BonusCell);
     }
     /**
      * method to get the adiacent cell's at given position.
