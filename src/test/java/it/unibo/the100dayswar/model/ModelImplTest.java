@@ -3,6 +3,7 @@ package it.unibo.the100dayswar.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -70,6 +71,18 @@ class ModelImplTest {
     @Test
     void testBonusCellOfBot() {
         verifyBonus(game.getBotPlayer());
+    }
+
+    /**
+     * Test that the cell of the first tower counts for the statistics and for the victory, even without soldiers.
+     */
+    @Test
+    void testFirstTowerIsPartOfTheTerritory() {
+        game.buyTower(TowerType.BASIC, findCell(cell -> cell.isFree() && !cell.isSpawn()).orElseThrow());
+        game.getGameStatistics().updateAllStatistics();
+        assertEquals(List.of(1.0, 0.0), game.getGameStatistics().getCellsPercentage().getSecond(),
+                "Only the cell of the tower should be owned.");
+        assertEquals(game.getHumanPlayer(), game.getWinner(), "The player with the most cells should win.");
     }
 
     /**

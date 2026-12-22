@@ -16,6 +16,7 @@ import it.unibo.the100dayswar.model.player.api.HumanPlayer;
 import it.unibo.the100dayswar.model.player.impl.HumanPlayerImpl;
 import it.unibo.the100dayswar.model.soldier.impl.SoldierImpl;
 import it.unibo.the100dayswar.model.soldier.api.Soldier;
+import it.unibo.the100dayswar.model.tower.impl.BasicTowerImpl;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -142,6 +143,43 @@ class MapMangerTest {
                 "The player who conquered the cell should own it and the spawn cell.");
         assertEquals(1, mapManager.getPlayersCells().get(player1).size(),
                 "The previous owner should own only the spawn cell.");
+    }
+
+    @Test
+    void testFirstTowerConquersItsCell() {
+        final HumanPlayer player1 = new HumanPlayerImpl(PLAYER_NAME, spawnCell);
+        final HumanPlayer player2 = new HumanPlayerImpl("Player2", playerSpawnCell);
+        final Soldier soldier1 = new SoldierImpl(player1);
+
+        mapManager.update(new Pair<>(soldier1, spawnCell));
+        mapManager.update(new Pair<>(soldier1, targetCell));
+        mapManager.update(new Pair<>(soldier1, spawnCell));
+        mapManager.update(new Pair<>(new BasicTowerImpl(player2, targetCell), targetCell));
+
+        assertEquals(Set.of(targetCell), mapManager.getPlayersCells().get(player2),
+                "The player should own the cell of the tower even without other cells.");
+        assertEquals(Set.of(spawnCell), mapManager.getPlayersCells().get(player1),
+                "The previous owner should own only the spawn cell.");
+    }
+
+    @Test
+    void testNewSoldierReconquersItsSpawn() {
+        final HumanPlayer player1 = new HumanPlayerImpl(PLAYER_NAME, spawnCell);
+        final HumanPlayer player2 = new HumanPlayerImpl("Player2", playerSpawnCell);
+        final Soldier soldier1 = new SoldierImpl(player1);
+        final Soldier soldier2 = new SoldierImpl(player2);
+
+        mapManager.update(new Pair<>(soldier2, playerSpawnCell));
+        soldier2.move(targetCell);
+        mapManager.update(new Pair<>(soldier2, spawnCell));
+        soldier2.attach(mapManager);
+        soldier2.takeDamage(soldier2.currentHealth());
+        mapManager.update(new Pair<>(soldier1, spawnCell));
+
+        assertEquals(Set.of(spawnCell), mapManager.getPlayersCells().get(player1),
+                "The player should own the spawn cell again.");
+        assertEquals(Set.of(playerSpawnCell), mapManager.getPlayersCells().get(player2),
+                "The enemy should lose the spawn cell that was conquered.");
     }
 
     @Test

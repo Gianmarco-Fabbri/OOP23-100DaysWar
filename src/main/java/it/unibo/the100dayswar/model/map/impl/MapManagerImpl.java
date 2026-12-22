@@ -121,6 +121,18 @@ public class MapManagerImpl implements MapManager {
     }
 
     /**
+     * give the cell to the player that occupies it and remove it from the other one.
+     * @param player is the player that occupies the cell.
+     * @param targetCell is the cell.
+     */
+    private void conquerCell(final Player player, final Cell targetCell) {
+        playersCells.keySet().stream()
+            .filter(p -> !p.equals(player))
+            .forEach(p -> removeCell(p, targetCell));
+        addCell(player, targetCell);
+    }
+
+    /**
      * create a new soldier.
      * @param source is the pair of the soldier and the cell.
      */
@@ -138,7 +150,7 @@ public class MapManagerImpl implements MapManager {
             throw new IllegalStateException("Spawn cell is occupied. Move the existing soldier.");
         }
         map.setOccupationOnCell(targetCell, Optional.of(soldier));
-        addCell(soldier.getOwner(), targetCell);
+        conquerCell(soldier.getOwner(), targetCell);
     }
 
     /**
@@ -154,13 +166,7 @@ public class MapManagerImpl implements MapManager {
         }
         if (targetCell.isFree()) {
             map.setOccupationOnCell(targetCell, Optional.of(tower));
-            new HashMap<>(playersCells).forEach((p, s) -> {
-                if (p.equals(tower.getOwner())) {
-                    addCell(p, targetCell);
-                } else if (s.contains(targetCell)) {
-                    removeCell(p, targetCell);
-                }
-            });
+            conquerCell(tower.getOwner(), targetCell);
         } else {
             LOGGER.log(Level.WARNING, "Target cell is not free for tower placement: {0}", targetCell.getPosition());
             throw new IllegalStateException("Target cell is not free for tower placement.");
@@ -183,13 +189,7 @@ public class MapManagerImpl implements MapManager {
             soldier.move(targetCell);
             map.setOccupationOnCell(currentCell, Optional.empty());
             map.setOccupationOnCell(targetCell, Optional.of(soldier));
-            new HashMap<>(playersCells).forEach((p, s) -> {
-                if (p.equals(soldier.getOwner())) {
-                    addCell(p, targetCell);
-                } else if (s.contains(targetCell)) {
-                    removeCell(p, targetCell);
-                }
-            });
+            conquerCell(soldier.getOwner(), targetCell);
             if (targetCell instanceof BonusCell) {
                 ((BonusCell) targetCell).notify(soldier.getOwner());
             }
