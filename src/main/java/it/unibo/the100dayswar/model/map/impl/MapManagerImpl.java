@@ -1,12 +1,13 @@
 package it.unibo.the100dayswar.model.map.impl;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
@@ -103,8 +104,9 @@ public class MapManagerImpl implements MapManager {
      * @param targetCell is the cell.
      */
     private void addCell(final Player player, final Cell targetCell) {
-        // The hash of a cell changes with its unit, so a HashSet would lose track of the cells
-        final Set<Cell> cells = playersCells.computeIfAbsent(player, p -> new CopyOnWriteArraySet<>());
+        // The hash of a cell changes with its unit and while a game is being loaded, its identity never does
+        final Set<Cell> cells = playersCells.computeIfAbsent(player,
+            p -> Collections.newSetFromMap(new IdentityHashMap<>()));
         cells.add(targetCell);
     }
 
