@@ -43,6 +43,11 @@ application {
     mainClass.set("it.unibo.the100dayswar.application.The100DaysWar")
 }
 
+tasks.processResources {
+    // The documentation of the resources must not end up in the jar
+    exclude("**/README.md")
+}
+
 tasks.test {
     useJUnitPlatform()
     val testHome = layout.buildDirectory.dir("test-home")
