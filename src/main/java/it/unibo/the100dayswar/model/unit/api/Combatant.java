@@ -13,6 +13,12 @@ public interface Combatant extends Serializable {
      */
     int currentHealth();
     /**
+     * Getter for the health that the object has at its level when it has never been damaged.
+     * 
+     * @return the maximum health of the object.
+     */
+    int maxHealth();
+    /**
      * Change the health of the object.
      * 
      * @param health the new health of the object

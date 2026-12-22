@@ -53,4 +53,12 @@ public class AdvancedTowerImpl extends AbstractNormalTower implements AdvancedTo
             this.setDamage(this.getDamage() * UPGRADE_MULTYPLIER_ADVANCED);
         }
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int maxHealth() {
+        return ADVANCED_HEALTH * (int) Math.pow(UPGRADE_MULTYPLIER_ADVANCED, this.getLevel() - 1);
+    }
 }

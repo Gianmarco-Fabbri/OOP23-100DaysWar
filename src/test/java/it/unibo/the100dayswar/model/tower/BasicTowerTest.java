@@ -50,6 +50,22 @@ class BasicTowerTest {
     }
 
     /**
+     * Tests that the maximum health of a BasicTower changes with its level and not with the damage.
+     */
+    @Test
+    void testMaxHealth() {
+        final int maxLevel = 3;
+        for (int i = 1; i <= maxLevel; i++) {
+            assertEquals(mockBasicTower.currentHealth(), mockBasicTower.maxHealth(),
+                "A tower never hit should have all its health");
+            mockBasicTower.upgrade();
+        }
+        final int fullHealth = mockBasicTower.maxHealth();
+        mockBasicTower.takeDamage(1);
+        assertEquals(fullHealth, mockBasicTower.maxHealth(), "The damage should not change the maximum health");
+    }
+
+    /**
      * Tests that a tower cannot exceed the maximum level.
      */
     @Test

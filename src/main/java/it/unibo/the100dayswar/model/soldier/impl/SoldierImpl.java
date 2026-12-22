@@ -83,6 +83,15 @@ public class SoldierImpl extends UnitImpl implements Soldier {
      * {@inheritDoc}
      */
     @Override
+    public int maxHealth() {
+        // It is not saved in a field, because the games saved before would not contain it
+        return INITIAL_HEALTH + INCREASE_HEALTH * this.getLevel() * (this.getLevel() - 1) / 2;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public boolean isJustCreated() {
         return this.isJustCreated;
     }

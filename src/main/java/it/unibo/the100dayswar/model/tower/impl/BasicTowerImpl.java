@@ -52,4 +52,12 @@ public class BasicTowerImpl extends AbstractNormalTower implements BasicTower {
             this.setDamage(this.getDamage() * UPGRADE_MULTYPLIER_BASIC);
         }
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int maxHealth() {
+        return BASIC_HEALTH * (int) Math.pow(UPGRADE_MULTYPLIER_BASIC, this.getLevel() - 1);
+    }
 }

@@ -62,6 +62,19 @@ class SoldierTest {
     }
 
     @Test
+    void testMaxHealth() {
+        assertEquals(INITIAL_SOLDIER_HEALTH, soldier.maxHealth());
+        soldier.takeDamage(DEF_SOLDIER_DAMAGE);
+        assertEquals(INITIAL_SOLDIER_HEALTH, soldier.maxHealth());
+        soldier.upgrade();
+        assertEquals(HEALTH_AFTER_UPGRADE, soldier.maxHealth());
+        soldier.upgrade();
+        assertEquals(TARGET_HEALTH, soldier.maxHealth());
+        // The upgrades do not heal what the soldier had lost
+        assertEquals(TARGET_HEALTH - DEF_SOLDIER_DAMAGE, soldier.currentHealth());
+    }
+
+    @Test
     void testAttackSoldierWithDifferentLevel() {
         final Soldier target = new SoldierImpl(testPlayer);
         target.upgrade();
