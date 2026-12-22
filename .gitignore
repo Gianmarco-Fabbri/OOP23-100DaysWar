@@ -25,6 +25,9 @@ out/
 !/.env.example
 /refactor.py
 
+# Local notes
+/BUGS.md
+
 # Operating system and editor files
 .DS_Store
 Thumbs.db
