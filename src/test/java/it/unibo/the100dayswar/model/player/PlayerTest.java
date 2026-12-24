@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Set;
+import java.util.Map;
+import java.util.HashMap;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,6 +37,21 @@ class PlayerTest {
     void setUp() {
         spawnPoint = new CellImpl(new PositionImpl(0, 0), true, true);
         player = new HumanPlayerImpl(PLAYER_NAME, spawnPoint);
+    }
+
+    @Test
+    void testPlayerRemainsFindableAfterBalanceAndUnitsChange() {
+        final int purchaseCost = 50;
+        final int remainingBalance = 200;
+        final Map<PlayerImpl, Integer> balances = new HashMap<>();
+        balances.put(player, player.getBankAccount().getBalance());
+
+        player.spendResources(purchaseCost);
+        player.addUnit(new SoldierImpl(player));
+        balances.put(player, player.getBankAccount().getBalance());
+
+        assertEquals(1, balances.size());
+        assertEquals(remainingBalance, balances.get(player));
     }
 
     @Test

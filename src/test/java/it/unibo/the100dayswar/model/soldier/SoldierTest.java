@@ -101,4 +101,10 @@ class SoldierTest {
             && tower.currentHealth() == towerHealth - DEF_SOLDIER_DAMAGE * soldier.getLevel()
         );
     }
+
+    @Test
+    void testLethalDamageStopsAtZeroHealth() {
+        soldier.takeDamage(INITIAL_SOLDIER_HEALTH + DEF_SOLDIER_DAMAGE);
+        assertEquals(0, soldier.currentHealth());
+    }
 }

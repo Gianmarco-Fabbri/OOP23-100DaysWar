@@ -69,7 +69,7 @@ public abstract class UnitImpl implements Unit {
      */
     @Override
     public void takeDamage(final int damage) {
-        setHealth(this.currentHealth() - damage);
+        setHealth(Math.max(0, this.currentHealth() - damage));
     }
 
     /**
